@@ -1,0 +1,126 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+
+backend:
+  name: github
+  repo: dgsmiley18/coolwebsite
+  branch: main
+
+site_url: https://johntitorr.org
+display_url: https://johntitorr.org
+
+# Uploads go into the Pelican content tree and are served from /images/content/.
+media_folder: /content/images/content
+public_folder: /images/content
+
+collections:
+  - name: posts
+    label: Posts
+    label_singular: Post
+    description: Blog posts published under /blog/.
+    folder: /content/posts
+    create: true
+    extension: md
+    format: frontmatter
+    identifier_field: Title
+    # Same date-prefixed file naming as the existing posts.
+    slug: '{{year}}-{{month}}-{{day}}-{{slug}}'
+    sortable_fields: [Date, Title]
+    table_columns: [Title, Date, Category]
+    fields:
+      - label: Title
+        name: Title
+        widget: string
+        required: true
+      - label: Publish date
+        name: Date
+        widget: datetime
+        format: 'YYYY-MM-DD HH:mm:ss'
+        default: '{{now}}'
+        required: true
+      - label: Category
+        name: Category
+        widget: select
+        options: [life, tech]
+        default: life
+        required: true
+      - label: Slug
+        name: Slug
+        widget: string
+        required: true
+        hint: 'URL slug, lowercase words separated by hyphens (e.g. my-new-post).'
+      - label: Summary
+        name: Summary
+        widget: text
+        required: true
+        hint: 'Short description used on the blog list and in social previews.'
+      - label: Social image
+        name: Image
+        widget: image
+        required: false
+        hint: 'Optional image for Open Graph/Twitter previews. 1200x630 recommended.'
+      - label: Tags
+        name: Tags
+        widget: list
+        required: false
+        default: []
+        hint: 'One tag per item. Each tag gets a /tag/<name>/ page automatically.'
+      - label: Body
+        name: body
+        widget: markdown
+        required: false
+
+  - name: pages
+    label: Pages
+    label_singular: Page
+    description: Standalone pages such as About, Museum and Donate.
+    folder: /content/pages
+    create: true
+    extension: md
+    format: frontmatter
+    identifier_field: Title
+    sortable_fields: [Title, Date]
+    table_columns: [Title, Date]
+    fields:
+      - label: Title
+        name: Title
+        widget: string
+        required: true
+      - label: Template
+        name: Template
+        widget: select
+        options: [page, museum, '404']
+        default: page
+        required: true
+        hint: 'Pelican layout. Use "page" for a normal page.'
+      - label: Date
+        name: Date
+        widget: datetime
+        format: 'YYYY-MM-DD HH:mm:ss'
+        default: '{{now}}'
+        required: true
+      - label: Category
+        name: Category
+        widget: hidden
+        default: pages
+      - label: Slug
+        name: Slug
+        widget: string
+        required: true
+        hint: 'URL slug, lowercase words separated by hyphens (e.g. about).'
+      - label: Save as
+        name: Save_as
+        widget: string
+        required: false
+        hint: 'Optional output path, e.g. museum/index.html. Leave blank to use the slug.'
+      - label: Summary
+        name: Summary
+        widget: text
+        required: false
+      - label: Social image
+        name: Image
+        widget: image
+        required: false
+      - label: Body
+        name: body
+        widget: markdown
+        required: false
