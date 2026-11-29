@@ -3,7 +3,6 @@ SITENAME = 'Johnblog'
 SITEURL = ''
 DEFAULT_DESCRIPTION = 'A personal blog by John about tech, games and life.'
 DEFAULT_OG_IMAGE = '/images/og-default.jpg'
-PLAUSIBLE_DOMAIN = None
 
 PATH = 'content'
 TIMEZONE = 'America/Sao_Paulo'
