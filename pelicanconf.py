@@ -1,7 +1,15 @@
+import os
+
 AUTHOR = 'John'
 SITENAME = 'Johnblog'
-SITEURL = ''
+# Cloudflare Pages builds with `pelican content`, which loads this file
+# directly. Switch to the production URL there so absolute links and feeds
+# are generated (see the feed block below). Local builds keep SITEURL empty.
+CLOUDFLARE_PAGES = os.environ.get('CF_PAGES') == '1'
+SITEURL = 'https://johntitorr.org' if CLOUDFLARE_PAGES else ''
 DEFAULT_DESCRIPTION = 'A personal blog by John about tech, games and life.'
+# Used as the RSS channel description.
+SITESUBTITLE = DEFAULT_DESCRIPTION
 DEFAULT_OG_IMAGE = '/images/og-default.jpg'
 
 PATH = 'content'
@@ -29,11 +37,19 @@ SITEMAP_SAVE_AS = 'sitemap.xml'
 
 DIRECT_TEMPLATES = ['index', 'blog', 'tags', 'categories', 'authors', 'archives', 'sitemap']
 
-# Feed generation requires SITEURL (configured in publishconf.py).
-FEED_ALL_ATOM = None
-FEED_ALL_RSS = None
-CATEGORY_FEED_ATOM = None
-CATEGORY_FEED_RSS = None
+# Feeds need absolute URLs, so only enable them when SITEURL is set
+# (Cloudflare Pages above, or publishconf.py for GitHub Actions).
+if SITEURL:
+    FEED_ALL_ATOM = 'feeds/all.atom.xml'
+    FEED_ALL_RSS = 'feeds/all.rss.xml'
+    CATEGORY_FEED_ATOM = 'feeds/{slug}.atom.xml'
+    CATEGORY_FEED_RSS = 'feeds/{slug}.rss.xml'
+    RSS_FEED_SUMMARY_ONLY = False
+else:
+    FEED_ALL_ATOM = None
+    FEED_ALL_RSS = None
+    CATEGORY_FEED_ATOM = None
+    CATEGORY_FEED_RSS = None
 TRANSLATION_FEED_ATOM = None
 AUTHOR_FEED_ATOM = None
 AUTHOR_FEED_RSS = None

@@ -29,6 +29,14 @@ jobs:
       - name: Build site (production settings)
         run: pelican --fatal=warnings -o output -s publishconf.py
 
+      # Cloudflare Pages runs `pelican content`, which loads pelicanconf.py
+      # directly. Simulate that build so the Cloudflare path is covered too.
+      - name: Build site (Cloudflare Pages settings)
+        run: |
+          CF_PAGES=1 pelican --fatal=warnings -o output-cloudflare
+          test -f output-cloudflare/feeds/all.rss.xml
+          test -f output-cloudflare/feeds/all.atom.xml
+
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
