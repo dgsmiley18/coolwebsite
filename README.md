@@ -46,10 +46,12 @@ through `STATIC_PATHS`.
   as `/images/content/...`. New uploads are served as uploaded; convert them
   to WebP and add the original to `IGNORE_FILES` if you want the same
   optimization as the existing assets.
-- Sveltia writes standard YAML frontmatter delimited by `---`. The
-  `pelican-yaml-metadata` plugin (listed in `requirements.txt`) teaches
-  Pelican to read it, while existing `Key: value` headers keep working. Do
-  not remove that plugin.
+- All posts and pages use standard YAML frontmatter delimited by `---`, so
+  Sveltia can read and edit their fields. Keep that block when adding files
+  manually, and keep the field names exactly as configured (including the
+  uppercase ones such as `Title` and `Slug`).
+- The `pelican-yaml-metadata` plugin (listed in `requirements.txt`) teaches
+  Pelican to read that frontmatter. Do not remove that plugin.
 
 Every save creates a commit on `main`, which triggers the GitHub Actions
 deploy to GitHub Pages and the Cloudflare Pages build.
