@@ -16,6 +16,11 @@ PATH = 'content'
 TIMEZONE = 'America/Sao_Paulo'
 DEFAULT_LANG = 'en'
 
+# Sveltia CMS (content/admin/) writes standard YAML frontmatter delimited by
+# "---", which Pelican does not parse natively. This plugin adds support for
+# it while keeping the existing "Key: value" headers working.
+PLUGINS = ['pelican.plugins.yaml_metadata']
+
 PAGE_PATHS = ['pages']
 ARTICLE_PATHS = ['posts']
 
@@ -54,7 +59,8 @@ TRANSLATION_FEED_ATOM = None
 AUTHOR_FEED_ATOM = None
 AUTHOR_FEED_RSS = None
 
-STATIC_PATHS = ['images', 'assets', 'fonts', 'robots.txt']
+# "admin" serves the Sveltia CMS interface at /admin/.
+STATIC_PATHS = ['images', 'assets', 'fonts', 'robots.txt', 'admin']
 STATIC_EXCLUDES = [
     # Only Verdana is used by the theme.
     'fonts/apple',

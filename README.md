@@ -25,6 +25,35 @@ Open http://localhost:8000 in your browser.
 - `sitemap.xml` is generated from `theme/templates/sitemap.html`, so new posts are listed automatically
 - Add `Image: /images/...` to a post or page frontmatter to set its Open Graph/Twitter image; `DEFAULT_OG_IMAGE` is used otherwise
 
+## Content editing (Sveltia CMS)
+
+The CMS is served at `/admin/` (for example https://johntitorr.org/admin/).
+It is configured in `content/admin/config.yml` and loaded by
+`content/admin/index.html`; Pelican copies both files to `output/admin/`
+through `STATIC_PATHS`.
+
+- **Sign in:** use the "Sign In with Token" button and a GitHub personal
+  access token with **Contents: Read and write** access to this repository
+  (a classic token needs the `repo` scope). The token is stored only in the
+  browser.
+- **Posts:** managed in `content/posts/`. The editor writes the same
+  frontmatter fields Pelican already uses (`Title`, `Date`, `Category`,
+  `Slug`, `Summary`, `Image`, `Tags`), so URLs, feeds and SEO tags keep
+  working.
+- **Pages:** managed in `content/pages/` with the `Template` field used to
+  pick the Pelican layout (`page`, `museum` or `404`).
+- **Images:** uploads are saved to `content/images/content/` and referenced
+  as `/images/content/...`. New uploads are served as uploaded; convert them
+  to WebP and add the original to `IGNORE_FILES` if you want the same
+  optimization as the existing assets.
+- Sveltia writes standard YAML frontmatter delimited by `---`. The
+  `pelican-yaml-metadata` plugin (listed in `requirements.txt`) teaches
+  Pelican to read it, while existing `Key: value` headers keep working. Do
+  not remove that plugin.
+
+Every save creates a commit on `main`, which triggers the GitHub Actions
+deploy to GitHub Pages and the Cloudflare Pages build.
+
 ## Build for publish
 
 The production site is deployed to `https://johntitorr.org` from `publishconf.py`.
