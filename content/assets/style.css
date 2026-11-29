@@ -211,6 +211,18 @@ main {
 .highlight .err { color: #ffcccc; background-color: #490202; }
 
 /* Interactive UI helpers */
+.donate-qrcode {
+    margin: 10px 0;
+    text-align: center;
+}
+
+.donate-qrcode img {
+    display: block;
+    margin: 0 auto;
+    max-width: 100%;
+    height: auto;
+}
+
 .inline-icon {
     vertical-align: middle;
 }
