@@ -1,0 +1,11 @@
+<ul>
+    {% for article in articles %}
+    <li>
+        <a href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a> -
+        <time datetime="{{ article.date.isoformat() }}">{{ article.date.strftime('%B %d, %Y') }}</time>
+        {% if article.category %}({{ article.category }}){% endif %}
+    </li>
+    {% else %}
+    <li>No posts found.</li>
+    {% endfor %}
+</ul>

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Tags</h1>
+    <ul>
+        {% for tag, tag_articles in tags|sort %}
+        <li><a href="{{ SITEURL }}/{{ tag.url }}">{{ tag }}</a> ({{ tag_articles|count }})</li>
+        {% endfor %}
+    </ul>
+    <p><a href="{{ SITEURL }}/blog/">← All posts</a></p>
+{% endblock %}

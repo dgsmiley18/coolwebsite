@@ -1,27 +1,88 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ DEFAULT_LANG|default('en') }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}{{ SITENAME }}{% endblock %} - Johnblog</title>
+
+    {% set seo_title = SITENAME %}
+    {% set seo_description = DEFAULT_DESCRIPTION %}
+    {% set canonical_url = SITEURL ~ '/' %}
+    {% set og_type = 'website' %}
+    {% if article is defined %}
+        {% set seo_title = article.title ~ ' - ' ~ SITENAME %}
+        {% set canonical_url = SITEURL ~ '/' ~ article.url %}
+        {% set og_type = 'article' %}
+        {% if article.summary %}{% set seo_description = article.summary|striptags|e %}{% endif %}
+    {% elif page is defined %}
+        {% set seo_title = page.title ~ ' - ' ~ SITENAME %}
+        {% set canonical_url = SITEURL ~ '/' ~ page.url %}
+        {% if page.slug == '404' %}{% set canonical_url = SITEURL ~ '/404.html' %}{% endif %}
+        {% if page.summary %}{% set seo_description = page.summary|striptags|e %}{% endif %}
+    {% elif tag is defined %}
+        {% set seo_title = 'Tag: ' ~ tag ~ ' - ' ~ SITENAME %}
+        {% set canonical_url = SITEURL ~ '/' ~ tag.url %}
+        {% set seo_description = 'Posts tagged ' ~ tag ~ ' on ' ~ SITENAME ~ '.' %}
+    {% elif category is defined %}
+        {% set seo_title = 'Category: ' ~ category ~ ' - ' ~ SITENAME %}
+        {% set canonical_url = SITEURL ~ '/' ~ category.url %}
+        {% set seo_description = 'Posts in the ' ~ category ~ ' category on ' ~ SITENAME ~ '.' %}
+    {% elif author is defined %}
+        {% set seo_title = 'Author: ' ~ author ~ ' - ' ~ SITENAME %}
+        {% set canonical_url = SITEURL ~ '/' ~ author.url %}
+        {% set seo_description = 'Posts by ' ~ author ~ ' on ' ~ SITENAME ~ '.' %}
+    {% elif output_file is defined and output_file == 'archives.html' %}
+        {% set seo_title = 'Archives - ' ~ SITENAME %}
+        {% set canonical_url = SITEURL ~ '/' ~ output_file %}
+        {% set seo_description = 'All posts from ' ~ SITENAME ~ '.' %}
+    {% elif output_file is defined and output_file == 'tags.html' %}
+        {% set seo_title = 'Tags - ' ~ SITENAME %}
+        {% set canonical_url = SITEURL ~ '/' ~ output_file %}
+        {% set seo_description = 'All tags used on ' ~ SITENAME ~ '.' %}
+    {% elif output_file is defined and output_file == 'categories.html' %}
+        {% set seo_title = 'Categories - ' ~ SITENAME %}
+        {% set canonical_url = SITEURL ~ '/' ~ output_file %}
+        {% set seo_description = 'All categories used on ' ~ SITENAME ~ '.' %}
+    {% elif output_file is defined and output_file == 'authors.html' %}
+        {% set seo_title = 'Authors - ' ~ SITENAME %}
+        {% set canonical_url = SITEURL ~ '/' ~ output_file %}
+        {% set seo_description = 'Authors published on ' ~ SITENAME ~ '.' %}
+    {% endif %}
+
+    <title>{{ seo_title }}</title>
+    <meta name="description" content="{{ seo_description }}">
+    <link rel="canonical" href="{{ canonical_url }}">
+    <meta property="og:site_name" content="{{ SITENAME }}">
+    <meta property="og:type" content="{{ og_type }}">
+    <meta property="og:title" content="{{ seo_title }}">
+    <meta property="og:description" content="{{ seo_description }}">
+    <meta property="og:url" content="{{ canonical_url }}">
+    {% if article is defined %}
+    <meta property="article:published_time" content="{{ article.date.isoformat() }}">
+    {% endif %}
+    <meta name="twitter:card" content="summary">
+
     <link href="{{ SITEURL }}/assets/style.css" rel="stylesheet">
     <link rel="apple-touch-icon" sizes="180x180" href="{{ SITEURL }}/images/favicon/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="{{ SITEURL }}/images/favicon/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="{{ SITEURL }}/images/favicon/favicon-16x16.png">
     <link rel="manifest" href="{{ SITEURL }}/images/favicon/site.webmanifest">
-    <meta name="theme-color" content="#FF0000">
+    <meta name="theme-color" content="#270000">
+    {% if FEED_ALL_ATOM %}
+    <link rel="alternate" type="application/atom+xml" title="{{ SITENAME }} Atom Feed" href="{{ SITEURL }}/{{ FEED_ALL_ATOM }}">
+    {% endif %}
     {% block head %}{% endblock %}
 </head>
 <body>
+    <a class="skip-link" href="#library-content">Skip to content</a>
     <header>
         <div id="bannerimage"></div>
     </header>
     <nav id="crt">
         <div id="sidebar">
-            <a href="{{ SITEURL }}/">Main</a>
-            <a href="{{ SITEURL }}/about">About</a>
-            <a href="{{ SITEURL }}/museum">Museum</a>
-            <a href="{{ SITEURL }}/blog">Blog</a>
+            <a href="{{ SITEURL }}/"{% if page is not defined and article is not defined %} aria-current="page"{% endif %}>Main</a>
+            <a href="{{ SITEURL }}/about/"{% if page is defined and page.slug == 'about' %} aria-current="page"{% endif %}>About</a>
+            <a href="{{ SITEURL }}/museum/"{% if page is defined and page.slug == 'museum' %} aria-current="page"{% endif %}>Museum</a>
+            <a href="{{ SITEURL }}/blog/"{% if (page is defined and page.slug == 'blog') or article is defined or tag is defined or category is defined or author is defined or (output_file is defined and output_file in ['archives.html', 'tags.html', 'categories.html', 'authors.html']) %} aria-current="page"{% endif %}>Blog</a>
         </div>
     </nav>
     <main>
@@ -31,15 +92,15 @@
     </main>
     <footer>
         <div id="footer">
-            <a href="https://www.amd.com/en.html" target="_blank"><img src="{{ SITEURL }}/images/buttons/amd.gif" alt="AMD" width="88" height="31"></a>
-            <a href="https://www.mozilla.org/en-US/firefox/browsers/" target="_blank"><img src="{{ SITEURL }}/images/buttons/firefox.gif" alt="Firefox" width="88" height="31"></a>
-            <a href="https://store.steampowered.com/app/2310/QUAKE/" target="_blank"><img src="{{ SITEURL }}/images/buttons/aniquake.gif" alt="QUAKE" width="88" height="31"></a>
+            <a href="https://www.amd.com/en.html" target="_blank" rel="noopener noreferrer"><img src="{{ SITEURL }}/images/buttons/amd.gif" alt="AMD" width="88" height="31"></a>
+            <a href="https://www.mozilla.org/en-US/firefox/browsers/" target="_blank" rel="noopener noreferrer"><img src="{{ SITEURL }}/images/buttons/firefox.gif" alt="Firefox" width="88" height="31"></a>
+            <a href="https://store.steampowered.com/app/2310/QUAKE/" target="_blank" rel="noopener noreferrer"><img src="{{ SITEURL }}/images/buttons/aniquake.gif" alt="QUAKE" width="88" height="31"></a>
             <img src="{{ SITEURL }}/images/buttons/mikubutton.gif" alt="Miku" width="88" height="31">
             <img src="{{ SITEURL }}/images/buttons/blink.gif" alt="AnimeGirl" width="88" height="31">
             <img src="{{ SITEURL }}/images/buttons/sailormoon.gif" alt="SailorMoon" width="88" height="31">
-            <a href="https://www.gnu.org/licenses/agpl-3.0.en.html" target="_blank"><img src="{{ SITEURL }}/images/buttons/agplv3.gif" alt="AGPL" width="88" height="31"></a>
-            <a href="https://discord.gg/ve78A98may" target="_blank"><img src="{{ SITEURL }}/images/buttons/discord.png" alt="Discord" width="88" height="31"></a>
-            <a href="https://archive.org/" target="_blank"><img src="{{ SITEURL }}/images/buttons/internetarchive.gif" alt="internetarchive" width="88" height="31"></a>
+            <a href="https://www.gnu.org/licenses/agpl-3.0.en.html" target="_blank" rel="noopener noreferrer"><img src="{{ SITEURL }}/images/buttons/agplv3.gif" alt="AGPL" width="88" height="31"></a>
+            <a href="https://discord.gg/ve78A98may" target="_blank" rel="noopener noreferrer"><img src="{{ SITEURL }}/images/buttons/discord.png" alt="Discord" width="88" height="31"></a>
+            <a href="https://archive.org/" target="_blank" rel="noopener noreferrer"><img src="{{ SITEURL }}/images/buttons/internetarchive.gif" alt="internetarchive" width="88" height="31"></a>
         </div>
     </footer>
 </body>

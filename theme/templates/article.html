@@ -1,9 +1,29 @@
 {% extends "base.html" %}
 
-{% block title %}{{ article.title }}{% endblock %}
+{% block head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": {{ article.title|tojson }},
+  "datePublished": "{{ article.date.isoformat() }}",
+  "author": { "@type": "Person", "name": "{{ AUTHOR }}" },
+  "mainEntityOfPage": "{{ SITEURL }}/{{ article.url }}"
+}
+</script>
+{% endblock %}
 
 {% block content %}
     <h1>{{ article.title }}</h1>
-    <p>{{ article.date.strftime('%B %d, %Y') }}{% if article.category %} - {{ article.category }}{% endif %}</p>
+    <p>
+        <time datetime="{{ article.date.isoformat() }}">{{ article.date.strftime('%B %d, %Y') }}</time>
+        {% if article.category %} - <a href="{{ SITEURL }}/{{ article.category.url }}">{{ article.category }}</a>{% endif %}
+    </p>
+    {% if article.tags %}
+    <p>
+        Tags:
+        {% for tag in article.tags %}<a href="{{ SITEURL }}/{{ tag.url }}">{{ tag }}</a>{% if not loop.last %}, {% endif %}{% endfor %}
+    </p>
+    {% endif %}
     {{ article.content }}
 {% endblock %}

@@ -20,8 +20,12 @@ Open http://localhost:8000 in your browser.
 - Pages live in `content/pages/`
 - Posts live in `content/posts/`
 - Templates live in `theme/templates/`
+- Static assets (images, CSS, fonts, `sitemap.xml`, `robots.txt`) live in `content/`
+- Images are served as WebP; originals are kept for reference but excluded from the build
 
 ## Build for publish
+
+The production site is deployed to `https://johntitorr.org` from `publishconf.py`.
 
 ```powershell
 pelican -s publishconf.py -o output

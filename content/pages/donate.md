@@ -3,8 +3,9 @@ Template: page
 Date: 2024-01-01 00:00
 Category: pages
 Slug: donate
+Summary: Ways to support Johnblog with crypto donations and affiliate links.
 
-Do you like my posts or i helped you with something? consider donating!
+Do you like my posts or I helped you with something? Consider donating!
 
 ## Donations
 XMR: ``848ahJLSYoxDFz26w3ZoSJCWqiMktMFUhgjJz91hfPZGAgKsFnYA2g84wVJKv7u1o3d1F8jtCg2gaCtDpdUEsAHoLGwqwkd``
