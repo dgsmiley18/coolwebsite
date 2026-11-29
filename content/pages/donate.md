@@ -1,9 +1,11 @@
+---
 Title: Donation
 Template: page
-Date: 2024-01-01 00:00
+Date: '2024-01-01 00:00:00'
 Category: pages
 Slug: donate
 Summary: Ways to support Johnblog with crypto donations and affiliate links.
+---
 
 Do you like my posts, or did I help you with something? Consider donating!
 

@@ -1,9 +1,11 @@
+---
 Title: About
 Template: page
-Date: 2024-01-01 00:00
+Date: '2024-01-01 00:00:00'
 Category: pages
 Slug: about
 Summary: About John, a Python developer who likes old games and niche internet culture.
+---
 
 Yo, I'm John!
 

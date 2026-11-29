@@ -1,9 +1,13 @@
+---
 Title: Immortality
-Date: 2024-10-06 13:36:34
+Date: '2024-10-06 13:36:34'
 Category: life
 Slug: immortality
 Summary: Personal thoughts on mortality, consciousness and the wish to live forever.
-Tags: thoughts, life
+Tags:
+  - thoughts
+  - life
+---
 
 Disgruntlomeister's Blogstasy, Episode 204
 

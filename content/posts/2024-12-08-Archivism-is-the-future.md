@@ -1,10 +1,15 @@
+---
 Title: Archivism is the future
-Date: 2024-12-08 20:02:34
+Date: '2024-12-08 20:02:34'
 Category: tech
 Slug: archivism-is-the-future
 Summary: A short guide to archiving videos, images and web pages before they disappear.
 Image: /images/content/archivism-og.jpg
-Tags: archiving, youtube, tools
+Tags:
+  - archiving
+  - youtube
+  - tools
+---
 
 Do you remember about that article or video that is gone from internet, and you can't find it even if you try? Exactly. Unfortunately niche things usually are not archived on archive.org, but there is a way to fix it, be the change you want to see and start to archive stuff!
 
