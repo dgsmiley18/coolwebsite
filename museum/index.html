@@ -3,51 +3,101 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+
     <title>Museum - Johnblog</title>
-    <link href="../assets/style.css" rel="stylesheet">
-    <link rel="apple-touch-icon" sizes="180x180" href="../images/favicon/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="../images/favicon/favicon-16x16.png">
-    <link rel="manifest" href="../images/favicon/site.webmanifest">
-    <meta name="theme-color" content="#FF0000">
+    <meta name="description" content="An image gallery of artwork collected on the internet.">
+    <link rel="canonical" href="https://johntitorr.org/museum/">
+    <meta property="og:site_name" content="Johnblog">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Museum - Johnblog">
+    <meta property="og:description" content="An image gallery of artwork collected on the internet.">
+    <meta property="og:url" content="https://johntitorr.org/museum/">
+    <meta property="og:image" content="https://johntitorr.org/images/og-default.jpg">
+    <meta property="og:image:alt" content="Museum - Johnblog">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://johntitorr.org/images/og-default.jpg">
+
+    <link href="https://johntitorr.org/assets/style.css" rel="stylesheet">
+    <link rel="apple-touch-icon" sizes="180x180" href="https://johntitorr.org/images/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="https://johntitorr.org/images/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="https://johntitorr.org/images/favicon/favicon-16x16.png">
+    <link rel="manifest" href="https://johntitorr.org/images/favicon/site.webmanifest">
+    <meta name="theme-color" content="#270000">
+    <link rel="alternate" type="application/atom+xml" title="Johnblog Atom Feed" href="https://johntitorr.org/feeds/all.atom.xml">
+    <script defer data-domain="johntitorr.org" src="https://plausible.io/js/script.js"></script>
 </head>
 <body>
+    <a class="skip-link" href="#library-content">Skip to content</a>
     <header>
         <div id="bannerimage"></div>
     </header>
-    <nav id="crt">
+    <nav id="crt" aria-label="Main navigation">
         <div id="sidebar">
-            <a href="../">Main</a>
-            <a href="../about">About</a>
-            <a href="../museum">Museum</a>
-            <a href="../blog">Blog</a>
+            <a href="https://johntitorr.org/">Main</a>
+            <a href="https://johntitorr.org/about/">About</a>
+            <a href="https://johntitorr.org/museum/" aria-current="page">Museum</a>
+            <a href="https://johntitorr.org/blog/">Blog</a>
         </div>
     </nav>
     <main>
         <div id="library-content">
     <div id="boxgallery">
-        <img id="gallery" src="../images/content/vladimir-motsar-1.jpg" alt="gallery 1">
-        <img id="gallery" src="../images/content/Fq_u92PaEAAETCZ.jpg" alt="gallery 2">
-        <img id="gallery" src="../images/content/wallpaper.jpg" alt="gallery 3">
-        <img id="gallery" src="../images/content/vladimir-motsar-2.jpeg" alt="gallery 4">
-        <img id="gallery" src="../images/content/vladimir-motsar-dsdasdas.jpeg" alt="gallery 5">
-        <img id="gallery" src="../images/content/vladimir-motsar-untitledssx-1dsd.jpeg" alt="gallery 6">
-        <img id="gallery" src="../images/content/vladimir-motsar-vladimir-motsar-1.jpeg" alt="gallery 7">
-        <img id="gallery" src="../images/content/vladimir-motsar-y888.jpeg" alt="gallery 8">
+        <img class="gallery"
+             src="https://johntitorr.org/images/content/vladimir-motsar-1.webp"
+             srcset="https://johntitorr.org/images/content/vladimir-motsar-1-600.webp 600w, https://johntitorr.org/images/content/vladimir-motsar-1.webp 1200w"
+             sizes="(max-width: 600px) calc(100vw - 50px), 500px"
+             alt="Vladimir Motsar artwork 1" width="1200" height="1381" loading="lazy" decoding="async">
+        <img class="gallery"
+             src="https://johntitorr.org/images/content/Fq_u92PaEAAETCZ.webp"
+             srcset="https://johntitorr.org/images/content/Fq_u92PaEAAETCZ-600.webp 600w, https://johntitorr.org/images/content/Fq_u92PaEAAETCZ.webp 1200w"
+             sizes="(max-width: 600px) calc(100vw - 50px), 500px"
+             alt="Vladimir Motsar artwork 2" width="1200" height="1681" loading="lazy" decoding="async">
+        <img class="gallery"
+             src="https://johntitorr.org/images/content/wallpaper.webp"
+             srcset="https://johntitorr.org/images/content/wallpaper-600.webp 600w, https://johntitorr.org/images/content/wallpaper.webp 1200w"
+             sizes="(max-width: 600px) calc(100vw - 50px), 500px"
+             alt="Wallpaper artwork" width="1200" height="675" loading="lazy" decoding="async">
+        <img class="gallery"
+             src="https://johntitorr.org/images/content/vladimir-motsar-2.webp"
+             srcset="https://johntitorr.org/images/content/vladimir-motsar-2-600.webp 600w, https://johntitorr.org/images/content/vladimir-motsar-2.webp 1011w"
+             sizes="(max-width: 600px) calc(100vw - 50px), 500px"
+             alt="Vladimir Motsar artwork 3" width="1011" height="1127" loading="lazy" decoding="async">
+        <img class="gallery"
+             src="https://johntitorr.org/images/content/vladimir-motsar-dsdasdas.webp"
+             srcset="https://johntitorr.org/images/content/vladimir-motsar-dsdasdas-600.webp 600w, https://johntitorr.org/images/content/vladimir-motsar-dsdasdas.webp 1200w"
+             sizes="(max-width: 600px) calc(100vw - 50px), 500px"
+             alt="Vladimir Motsar artwork 4" width="1200" height="1212" loading="lazy" decoding="async">
+        <img class="gallery"
+             src="https://johntitorr.org/images/content/vladimir-motsar-untitledssx-1dsd.webp"
+             srcset="https://johntitorr.org/images/content/vladimir-motsar-untitledssx-1dsd-600.webp 600w, https://johntitorr.org/images/content/vladimir-motsar-untitledssx-1dsd.webp 1200w"
+             sizes="(max-width: 600px) calc(100vw - 50px), 500px"
+             alt="Vladimir Motsar artwork 5" width="1200" height="1022" loading="lazy" decoding="async">
+        <img class="gallery"
+             src="https://johntitorr.org/images/content/vladimir-motsar-vladimir-motsar-1.webp"
+             srcset="https://johntitorr.org/images/content/vladimir-motsar-vladimir-motsar-1-600.webp 600w, https://johntitorr.org/images/content/vladimir-motsar-vladimir-motsar-1.webp 1200w"
+             sizes="(max-width: 600px) calc(100vw - 50px), 500px"
+             alt="Vladimir Motsar artwork 6" width="1200" height="1147" loading="lazy" decoding="async">
+        <img class="gallery"
+             src="https://johntitorr.org/images/content/vladimir-motsar-y888.webp"
+             srcset="https://johntitorr.org/images/content/vladimir-motsar-y888-600.webp 600w, https://johntitorr.org/images/content/vladimir-motsar-y888.webp 1200w"
+             sizes="(max-width: 600px) calc(100vw - 50px), 500px"
+             alt="Vladimir Motsar artwork 7" width="1200" height="507" loading="lazy" decoding="async">
     </div>
         </div>
     </main>
     <footer>
         <div id="footer">
-            <a href="https://www.amd.com/en.html" target="_blank"><img src="../images/buttons/amd.gif" alt="AMD" width="88" height="31"></a>
-            <a href="https://www.mozilla.org/en-US/firefox/browsers/" target="_blank"><img src="../images/buttons/firefox.gif" alt="Firefox" width="88" height="31"></a>
-            <a href="https://store.steampowered.com/app/2310/QUAKE/" target="_blank"><img src="../images/buttons/aniquake.gif" alt="QUAKE" width="88" height="31"></a>
-            <img src="../images/buttons/mikubutton.gif" alt="Miku" width="88" height="31">
-            <img src="../images/buttons/blink.gif" alt="AnimeGirl" width="88" height="31">
-            <img src="../images/buttons/sailormoon.gif" alt="SailorMoon" width="88" height="31">
-            <a href="https://www.gnu.org/licenses/agpl-3.0.en.html" target="_blank"><img src="../images/buttons/agplv3.gif" alt="AGPL" width="88" height="31"></a>
-            <a href="https://discord.gg/ve78A98may" target="_blank"><img src="../images/buttons/discord.png" alt="Discord" width="88" height="31"></a>
-            <a href="https://archive.org/" target="_blank"><img src="../images/buttons/internetarchive.gif" alt="internetarchive" width="88" height="31"></a>
+            <a href="https://www.amd.com/en.html" target="_blank" rel="noopener noreferrer"><img src="https://johntitorr.org/images/buttons/amd.gif" alt="AMD" width="88" height="31"></a>
+            <a href="https://www.mozilla.org/en-US/firefox/browsers/" target="_blank" rel="noopener noreferrer"><img src="https://johntitorr.org/images/buttons/firefox.gif" alt="Firefox" width="88" height="31"></a>
+            <a href="https://store.steampowered.com/app/2310/QUAKE/" target="_blank" rel="noopener noreferrer"><img src="https://johntitorr.org/images/buttons/aniquake.gif" alt="QUAKE" width="88" height="31"></a>
+            <img src="https://johntitorr.org/images/buttons/mikubutton.gif" alt="Miku" width="88" height="31">
+            <img src="https://johntitorr.org/images/buttons/blink.gif" alt="AnimeGirl" width="88" height="31">
+            <img src="https://johntitorr.org/images/buttons/sailormoon.gif" alt="SailorMoon" width="88" height="31">
+            <a href="https://www.gnu.org/licenses/agpl-3.0.en.html" target="_blank" rel="noopener noreferrer"><img src="https://johntitorr.org/images/buttons/agplv3.gif" alt="AGPL" width="88" height="31"></a>
+            <a href="https://discord.gg/ve78A98may" target="_blank" rel="noopener noreferrer"><img src="https://johntitorr.org/images/buttons/discord.png" alt="Discord" width="88" height="31"></a>
+            <a href="https://archive.org/" target="_blank" rel="noopener noreferrer"><img src="https://johntitorr.org/images/buttons/internetarchive.gif" alt="internetarchive" width="88" height="31"></a>
         </div>
     </footer>
 </body>

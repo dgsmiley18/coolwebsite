@@ -1,12 +1,18 @@
 /* Estilo geral */
-@font-face {
-    font-family: "AppleGaramond";
-    src: url("../fonts/apple/AppleGaramond.ttf") format("truetype");
-    font-display: swap;
+html {
+    box-sizing: border-box;
 }
+
+*,
+*::before,
+*::after {
+    box-sizing: inherit;
+}
+
 @font-face {
     font-family: "Verdana";
-    src: url("../fonts/verdana/Verdana.ttf") format("truetype");
+    src: url("../fonts/verdana/Verdana.woff2") format("woff2"),
+         url("../fonts/verdana/Verdana.ttf") format("truetype");
     font-display: swap;
 }
 
@@ -25,11 +31,49 @@ body {
     height: 10%;
     padding-top: 10%; /* Mantém a proporção 4:3 */
     /* background-image: url(../images/1648215850338.webp); */
-    background-image: url("../images/2500110-4k-amazing-wallpaper-hd.jpg");
+    background-image: url("../images/2500110-4k-amazing-wallpaper-hd-960.webp");
+    background-image: image-set(
+        url("../images/2500110-4k-amazing-wallpaper-hd-480.webp") 1x,
+        url("../images/2500110-4k-amazing-wallpaper-hd-960.webp") 2x
+    );
     background-position: center;
     background-size: cover; /* Preenche o espaço */
     max-height: 200px;
     margin: auto;
+}
+
+/* Home */
+.home-intro {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.home-text {
+    flex: 1;
+    font-size: 1.1rem;
+    text-align: left;
+}
+
+.home-photo {
+    flex: 1;
+    display: inline-block;
+    text-align: right;
+}
+
+.home-photo img {
+    max-width: 40%;
+    height: auto;
+}
+
+.last-posts-heading {
+    text-align: left;
+}
+
+.last-posts-heading h2 {
+    margin: 0;
 }
 
 /* Conteiner */
@@ -38,7 +82,8 @@ main {
     display: flex;
     justify-content: center;
     align-items: flex-start;
-    max-width: 50%;
+    width: 90%;
+    max-width: 900px;
     margin: 0 auto;
 }
 
@@ -64,7 +109,7 @@ main {
     display: flex;
     flex-direction: column;
     align-items: center;
-    word-break: break-all;
+    overflow-wrap: anywhere;
     width: 50%;
     margin: auto;
     padding: 20px;
@@ -77,7 +122,7 @@ main {
     justify-content: center;
     align-items: flex-start;
     display: grid;
-    word-break: break-all;
+    overflow-wrap: anywhere;
     width: 100%;
     margin: auto;
     padding: 20px;
@@ -90,7 +135,7 @@ main {
 #library-content {
     flex: 1;
     word-break: normal;
-    width: 50%;
+    width: 100%;
     text-align: left;
     margin: 0 auto;
     padding: 20px;
@@ -116,6 +161,47 @@ main {
 
 #library-content li {
     margin-bottom: 0.35rem;
+}
+
+.post-summary {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #490202;
+}
+
+.post-summary h2 {
+    margin-bottom: 0.25rem;
+}
+
+.post-summary-text {
+    margin: 0.5rem 0;
+}
+
+.post-meta {
+    font-size: 0.95rem;
+}
+
+.pagination {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.post-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid #490202;
+}
+
+.text-center {
+    text-align: center;
 }
 
 #library-content pre {
@@ -144,9 +230,22 @@ main {
     line-height: 35px;
 }
 @media (max-width: 600px) {
+    main {
+        width: 100%;
+        padding: 0 10px;
+    }
+    #library-content {
+        margin-top: 10px;
+        margin-bottom: 10px;
+        padding: 12px;
+        border-width: 3px;
+    }
     #sidebar {
         width: 100%;
         height: auto;
+        flex-wrap: wrap;
+        flex-direction: column;
+        line-height: 2;
     }
     #sidebar a {
         text-align: center;
@@ -163,6 +262,13 @@ main {
     }
     #bannerimage {
         width: 100%;
+        padding-top: 30%;
+    }
+    .home-photo {
+        text-align: center;
+    }
+    .home-photo img {
+        max-width: 100%;
     }
     footer {
         width: 100%;
@@ -187,9 +293,23 @@ a:hover {
     color: orange;
 }
 
-#crt #sidebar a:hover {
-    /* color: rgb(235, 28, 28); */
+#crt #sidebar a:hover,
+#crt #sidebar a[aria-current="page"] {
     color: orange;
+}
+
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 10;
+    padding: 8px 12px;
+    background: #270000;
+    color: aliceblue;
+}
+
+.skip-link:focus {
+    left: 0;
 }
 
 /* Texto */
@@ -287,8 +407,9 @@ hr {
     column-gap: 08px;
 }
 
-#gallery {
+.gallery {
     width: 500px;
     max-width: 100%;
+    height: auto;
     margin-inline: auto;
 }

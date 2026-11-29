@@ -3,30 +3,64 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+
     <title>Archivism is the future - Johnblog</title>
-    <link href="../../../assets/style.css" rel="stylesheet">
-    <link rel="apple-touch-icon" sizes="180x180" href="../../../images/favicon/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="../../../images/favicon/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="../../../images/favicon/favicon-16x16.png">
-    <link rel="manifest" href="../../../images/favicon/site.webmanifest">
-    <meta name="theme-color" content="#FF0000">
+    <meta name="description" content="A short guide to archiving videos, images and web pages before they disappear.">
+    <link rel="canonical" href="https://johntitorr.org/blog/2024/archivism-is-the-future/">
+    <meta property="og:site_name" content="Johnblog">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Archivism is the future - Johnblog">
+    <meta property="og:description" content="A short guide to archiving videos, images and web pages before they disappear.">
+    <meta property="og:url" content="https://johntitorr.org/blog/2024/archivism-is-the-future/">
+    <meta property="og:image" content="https://johntitorr.org/images/content/archivism-og.jpg">
+    <meta property="og:image:alt" content="Archivism is the future - Johnblog">
+    <meta property="article:published_time" content="2024-12-08T20:02:34-03:00">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://johntitorr.org/images/content/archivism-og.jpg">
+
+    <link href="https://johntitorr.org/assets/style.css" rel="stylesheet">
+    <link rel="apple-touch-icon" sizes="180x180" href="https://johntitorr.org/images/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="https://johntitorr.org/images/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="https://johntitorr.org/images/favicon/favicon-16x16.png">
+    <link rel="manifest" href="https://johntitorr.org/images/favicon/site.webmanifest">
+    <meta name="theme-color" content="#270000">
+    <link rel="alternate" type="application/atom+xml" title="Johnblog Atom Feed" href="https://johntitorr.org/feeds/all.atom.xml">
+    <script defer data-domain="johntitorr.org" src="https://plausible.io/js/script.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Archivism is the future",
+  "datePublished": "2024-12-08T20:02:34-03:00",
+  "author": { "@type": "Person", "name": "John" },
+  "mainEntityOfPage": "https://johntitorr.org/blog/2024/archivism-is-the-future/"
+}
+</script>
 </head>
 <body>
+    <a class="skip-link" href="#library-content">Skip to content</a>
     <header>
         <div id="bannerimage"></div>
     </header>
-    <nav id="crt">
+    <nav id="crt" aria-label="Main navigation">
         <div id="sidebar">
-            <a href="../../../">Main</a>
-            <a href="../../../about">About</a>
-            <a href="../../../museum">Museum</a>
-            <a href="../../../blog">Blog</a>
+            <a href="https://johntitorr.org/">Main</a>
+            <a href="https://johntitorr.org/about/">About</a>
+            <a href="https://johntitorr.org/museum/">Museum</a>
+            <a href="https://johntitorr.org/blog/" aria-current="page">Blog</a>
         </div>
     </nav>
     <main>
         <div id="library-content">
     <h1>Archivism is the future</h1>
-    <p>December 08, 2024 - tech</p>
+    <p>
+        <time datetime="2024-12-08T20:02:34-03:00">December 08, 2024</time>
+ - <a href="https://johntitorr.org/category/tech/">tech</a>    </p>
+    <p>
+        Tags:
+<a href="https://johntitorr.org/tag/archiving/">archiving</a>, <a href="https://johntitorr.org/tag/youtube/">youtube</a>, <a href="https://johntitorr.org/tag/tools/">tools</a>    </p>
     <p>Do you remember about that article or video that is gone from internet, and you can't find it even if you try? Exactly. Unfortunately niche things usually are not archived on archive.org, but there is a way to fix it, be the change you want to see and start to archive stuff!</p>
 <p>It is actually easy and I am going to show you how I do.</p>
 <h2>Videos</h2>
@@ -45,7 +79,7 @@ yt-dlp<span class="w"> </span>-x<span class="w"> </span>--audio-format<span clas
 <h2>Images/Arts</h2>
 <p>if you're going to download single images you can use <code>wget IMAGE_URL</code>
 try downloading this image:
-<img src="https://files.catbox.moe/1a7im2.jpg" alt="drawing" width="250"/></p>
+<img src="/images/content/archivism-catbox.webp" alt="Drawing of a character" width="250" height="250" loading="lazy"></p>
 <p>but if you want to download a lot of images from websites like twitter, Pixiv, or Danbooru you can use <a href="https://github.com/mikf/gallery-dl">gallery-dl</a></p>
 <div class="highlight"><pre><span></span><code><span class="c1"># general (works with pictures and videos)</span>
 gallery-dl<span class="w"> </span>https://www.example.com/pictures
@@ -67,19 +101,22 @@ gallery-dl<span class="w"> </span>--batch-file<span class="w"> </span>links.txt
 💾 GitHub/GitLab/etc. links ➡️ <code>clone of GIT source code, README, images</code></p>
 <p>And there is more, after downloading the website you can upload the snapshot automatically to Wayback Machine!</p>
 <p>You can install it in your machine or use docker if you want, make sure to read the documentation because there is a lot of cool stuff</p>
+
+    <nav class="post-nav" aria-label="Post navigation">
+<a href="https://johntitorr.org/blog/2024/immortality/">Older: Immortality →</a>    </nav>
         </div>
     </main>
     <footer>
         <div id="footer">
-            <a href="https://www.amd.com/en.html" target="_blank"><img src="../../../images/buttons/amd.gif" alt="AMD" width="88" height="31"></a>
-            <a href="https://www.mozilla.org/en-US/firefox/browsers/" target="_blank"><img src="../../../images/buttons/firefox.gif" alt="Firefox" width="88" height="31"></a>
-            <a href="https://store.steampowered.com/app/2310/QUAKE/" target="_blank"><img src="../../../images/buttons/aniquake.gif" alt="QUAKE" width="88" height="31"></a>
-            <img src="../../../images/buttons/mikubutton.gif" alt="Miku" width="88" height="31">
-            <img src="../../../images/buttons/blink.gif" alt="AnimeGirl" width="88" height="31">
-            <img src="../../../images/buttons/sailormoon.gif" alt="SailorMoon" width="88" height="31">
-            <a href="https://www.gnu.org/licenses/agpl-3.0.en.html" target="_blank"><img src="../../../images/buttons/agplv3.gif" alt="AGPL" width="88" height="31"></a>
-            <a href="https://discord.gg/ve78A98may" target="_blank"><img src="../../../images/buttons/discord.png" alt="Discord" width="88" height="31"></a>
-            <a href="https://archive.org/" target="_blank"><img src="../../../images/buttons/internetarchive.gif" alt="internetarchive" width="88" height="31"></a>
+            <a href="https://www.amd.com/en.html" target="_blank" rel="noopener noreferrer"><img src="https://johntitorr.org/images/buttons/amd.gif" alt="AMD" width="88" height="31"></a>
+            <a href="https://www.mozilla.org/en-US/firefox/browsers/" target="_blank" rel="noopener noreferrer"><img src="https://johntitorr.org/images/buttons/firefox.gif" alt="Firefox" width="88" height="31"></a>
+            <a href="https://store.steampowered.com/app/2310/QUAKE/" target="_blank" rel="noopener noreferrer"><img src="https://johntitorr.org/images/buttons/aniquake.gif" alt="QUAKE" width="88" height="31"></a>
+            <img src="https://johntitorr.org/images/buttons/mikubutton.gif" alt="Miku" width="88" height="31">
+            <img src="https://johntitorr.org/images/buttons/blink.gif" alt="AnimeGirl" width="88" height="31">
+            <img src="https://johntitorr.org/images/buttons/sailormoon.gif" alt="SailorMoon" width="88" height="31">
+            <a href="https://www.gnu.org/licenses/agpl-3.0.en.html" target="_blank" rel="noopener noreferrer"><img src="https://johntitorr.org/images/buttons/agplv3.gif" alt="AGPL" width="88" height="31"></a>
+            <a href="https://discord.gg/ve78A98may" target="_blank" rel="noopener noreferrer"><img src="https://johntitorr.org/images/buttons/discord.png" alt="Discord" width="88" height="31"></a>
+            <a href="https://archive.org/" target="_blank" rel="noopener noreferrer"><img src="https://johntitorr.org/images/buttons/internetarchive.gif" alt="internetarchive" width="88" height="31"></a>
         </div>
     </footer>
 </body>
