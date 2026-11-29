@@ -25,6 +25,7 @@
     <link rel="icon" type="image/png" sizes="16x16" href="https://johntitorr.org/images/favicon/favicon-16x16.png">
     <link rel="manifest" href="https://johntitorr.org/images/favicon/site.webmanifest">
     <meta name="theme-color" content="#270000">
+    <link rel="alternate" type="application/rss+xml" title="Johnblog RSS Feed" href="https://johntitorr.org/feeds/all.rss.xml">
     <link rel="alternate" type="application/atom+xml" title="Johnblog Atom Feed" href="https://johntitorr.org/feeds/all.atom.xml">
 </head>
 <body>
@@ -44,17 +45,17 @@
     <main>
         <div id="library-content">
     <h1>Donation</h1>
-    <p>Do you like my posts or I helped you with something? Consider donating!</p>
+    <p>Do you like my posts, or did I help you with something? Consider donating!</p>
 <h2>Donations</h2>
-<p>XMR: <code>848ahJLSYoxDFz26w3ZoSJCWqiMktMFUhgjJz91hfPZGAgKsFnYA2g84wVJKv7u1o3d1F8jtCg2gaCtDpdUEsAHoLGwqwkd</code>
-<a href="/images/monero_qrcode.webp"><img src="/images/monero_qrcode.webp" alt="monero qrcode" width="150"></a></p>
-<p>BTC: <code>bc1qj58ps8jz28st2n4p73c2cpe8z39kjy7sjnv467</code>
-<a href="/images/btc_qrcode.webp"><img src="/images/btc_qrcode.webp" alt="btc qrcode" width="150"></a></p>
-<p>LTC: <code>ltc1q5696dt5vdyp4f5pcfh3d38ukcdgmmw52asjec3</code>
-<a href="/images/ltc_qrcode.webp"><img src="/images/ltc_qrcode.webp" alt="ltc qrcode" width="150"></a></p>
+<p>XMR: <code>848ahJLSYoxDFz26w3ZoSJCWqiMktMFUhgjJz91hfPZGAgKsFnYA2g84wVJKv7u1o3d1F8jtCg2gaCtDpdUEsAHoLGwqwkd</code> <button type="button" class="copy-btn" data-copy="848ahJLSYoxDFz26w3ZoSJCWqiMktMFUhgjJz91hfPZGAgKsFnYA2g84wVJKv7u1o3d1F8jtCg2gaCtDpdUEsAHoLGwqwkd">Copy</button>
+<a href="/images/monero_qrcode.webp"><img src="/images/monero_qrcode.webp" alt="monero qrcode" width="150" height="150"></a></p>
+<p>BTC: <code>bc1qj58ps8jz28st2n4p73c2cpe8z39kjy7sjnv467</code> <button type="button" class="copy-btn" data-copy="bc1qj58ps8jz28st2n4p73c2cpe8z39kjy7sjnv467">Copy</button>
+<a href="/images/btc_qrcode.webp"><img src="/images/btc_qrcode.webp" alt="btc qrcode" width="150" height="150"></a></p>
+<p>LTC: <code>ltc1q5696dt5vdyp4f5pcfh3d38ukcdgmmw52asjec3</code> <button type="button" class="copy-btn" data-copy="ltc1q5696dt5vdyp4f5pcfh3d38ukcdgmmw52asjec3">Copy</button>
+<a href="/images/ltc_qrcode.webp"><img src="/images/ltc_qrcode.webp" alt="ltc qrcode" width="150" height="150"></a></p>
 <hr>
 <h2>Affiliate Links</h2>
-<p><img src="/images/sygnet__on-white.svg" alt="Vultr Icon" width="15"><a href="https://www.vultr.com/?ref=9673664-9J">Vultr</a>: Vultr is a great website to host your website, you can use to host your vpn too! (Free $100 for 1 month)</p>
+<p><img src="/images/sygnet__on-white.svg" alt="Vultr Icon" width="15" height="13" class="inline-icon"> <a href="https://www.vultr.com/?ref=9673664-9J">Vultr</a>: Vultr is a great website to host your website, you can use to host your vpn too! (Free $100 for 1 month)</p>
         </div>
     </main>
     <footer>
@@ -69,9 +70,41 @@
             <a href="https://discord.gg/ve78A98may" target="_blank" rel="noopener noreferrer"><img src="https://johntitorr.org/images/buttons/discord.png" alt="Discord" width="88" height="31"></a>
             <a href="https://archive.org/" target="_blank" rel="noopener noreferrer"><img src="https://johntitorr.org/images/buttons/internetarchive.gif" alt="internetarchive" width="88" height="31"></a>
             <div class="footer-feed">
-                <a href="https://johntitorr.org/feeds/all.atom.xml">Atom Feed</a>
-            </div>
+<a href="https://johntitorr.org/feeds/all.rss.xml">RSS Feed</a> · <a href="https://johntitorr.org/feeds/all.atom.xml">Atom Feed</a>            </div>
         </div>
     </footer>
+<script>
+document.addEventListener("click", function (event) {
+    var button = event.target.closest("[data-copy]");
+    if (!button) return;
+    var value = button.getAttribute("data-copy");
+    var original = button.textContent;
+    function markCopied() {
+        button.textContent = "Copied!";
+        setTimeout(function () {
+            button.textContent = original;
+        }, 1800);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(value).then(markCopied).catch(fallbackCopy);
+    } else {
+        fallbackCopy();
+    }
+    function fallbackCopy() {
+        var area = document.createElement("textarea");
+        area.value = value;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.left = "-9999px";
+        document.body.appendChild(area);
+        area.select();
+        try {
+            if (document.execCommand("copy")) markCopied();
+        } finally {
+            document.body.removeChild(area);
+        }
+    }
+});
+</script>
 </body>
 </html>

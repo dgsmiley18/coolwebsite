@@ -25,6 +25,7 @@
     <link rel="icon" type="image/png" sizes="16x16" href="https://johntitorr.org/images/favicon/favicon-16x16.png">
     <link rel="manifest" href="https://johntitorr.org/images/favicon/site.webmanifest">
     <meta name="theme-color" content="#270000">
+    <link rel="alternate" type="application/rss+xml" title="Johnblog RSS Feed" href="https://johntitorr.org/feeds/all.rss.xml">
     <link rel="alternate" type="application/atom+xml" title="Johnblog Atom Feed" href="https://johntitorr.org/feeds/all.atom.xml">
 </head>
 <body>
@@ -49,27 +50,61 @@
         <a href="https://johntitorr.org/categories.html">Categories</a> ·
         <a href="https://johntitorr.org/tags.html">Tags</a> ·
         <a href="https://johntitorr.org/authors.html">Authors</a>
- · <a href="https://johntitorr.org/feeds/all.atom.xml">Atom feed</a>    </p>
+ · <a href="https://johntitorr.org/feeds/all.rss.xml">RSS Feed</a> · <a href="https://johntitorr.org/feeds/all.atom.xml">Atom Feed</a>    </p>
 
-    <article class="post-summary">
-        <h2><a href="https://johntitorr.org/blog/2024/archivism-is-the-future/">Archivism is the future</a></h2>
-        <p class="post-meta">
-            <time datetime="2024-12-08T20:02:34-03:00">December 08, 2024</time>
- · <a href="https://johntitorr.org/category/tech/">tech</a>        </p>
-<div class="post-summary-text"><p>A short guide to archiving videos, images and web pages before they disappear.</p></div>        <p class="post-meta">
-            Tags:
-<a href="https://johntitorr.org/tag/archiving/">archiving</a>, <a href="https://johntitorr.org/tag/youtube/">youtube</a>, <a href="https://johntitorr.org/tag/tools/">tools</a>        </p>
-    </article>
-    <article class="post-summary">
-        <h2><a href="https://johntitorr.org/blog/2024/immortality/">Immortality</a></h2>
-        <p class="post-meta">
-            <time datetime="2024-10-06T13:36:34-03:00">October 06, 2024</time>
- · <a href="https://johntitorr.org/category/life/">life</a>        </p>
-<div class="post-summary-text"><p>Personal thoughts on mortality, consciousness and the wish to live forever.</p></div>        <p class="post-meta">
-            Tags:
-<a href="https://johntitorr.org/tag/thoughts/">thoughts</a>, <a href="https://johntitorr.org/tag/life/">life</a>        </p>
-    </article>
+    <div class="blog-filter">
+        <label for="blog-search">Filter posts</label>
+        <input id="blog-search" type="search" placeholder="Search by title, tag, category or summary...">
+    </div>
 
+    <div id="blog-default-list">
+        <article class="post-summary">
+            <h2><a href="https://johntitorr.org/blog/2024/archivism-is-the-future/">Archivism is the future</a></h2>
+            <p class="post-meta">
+                <time datetime="2024-12-08T20:02:34-03:00">December 08, 2024</time>
+                · 3 min read
+ · <a href="https://johntitorr.org/category/tech/">tech</a>            </p>
+<div class="post-summary-text"><p>A short guide to archiving videos, images and web pages before they disappear.</p></div>            <p class="post-meta">
+                Tags:
+<a href="https://johntitorr.org/tag/archiving/">archiving</a>, <a href="https://johntitorr.org/tag/youtube/">youtube</a>, <a href="https://johntitorr.org/tag/tools/">tools</a>            </p>
+        </article>
+        <article class="post-summary">
+            <h2><a href="https://johntitorr.org/blog/2024/immortality/">Immortality</a></h2>
+            <p class="post-meta">
+                <time datetime="2024-10-06T13:36:34-03:00">October 06, 2024</time>
+                · 1 min read
+ · <a href="https://johntitorr.org/category/life/">life</a>            </p>
+<div class="post-summary-text"><p>Personal thoughts on mortality, consciousness and the wish to live forever.</p></div>            <p class="post-meta">
+                Tags:
+<a href="https://johntitorr.org/tag/thoughts/">thoughts</a>, <a href="https://johntitorr.org/tag/life/">life</a>            </p>
+        </article>
+
+    </div>
+
+    <div id="blog-search-results" hidden></div>
+
+    <script id="blog-index" type="application/json">[
+        {
+            "title": "Archivism is the future",
+            "url": "https://johntitorr.org/blog/2024/archivism-is-the-future/",
+            "date": "December 08, 2024",
+            "dateIso": "2024-12-08T20:02:34-03:00",
+            "readTime": 3,
+            "category": "tech",
+            "categoryUrl": "https://johntitorr.org/category/tech/",
+            "summary": "A short guide to archiving videos, images and web pages before they disappear.",
+            "tags": [{"name": "archiving", "url": "https://johntitorr.org/tag/archiving/"}, {"name": "youtube", "url": "https://johntitorr.org/tag/youtube/"}, {"name": "tools", "url": "https://johntitorr.org/tag/tools/"}]
+        },        {
+            "title": "Immortality",
+            "url": "https://johntitorr.org/blog/2024/immortality/",
+            "date": "October 06, 2024",
+            "dateIso": "2024-10-06T13:36:34-03:00",
+            "readTime": 1,
+            "category": "life",
+            "categoryUrl": "https://johntitorr.org/category/life/",
+            "summary": "Personal thoughts on mortality, consciousness and the wish to live forever.",
+            "tags": [{"name": "thoughts", "url": "https://johntitorr.org/tag/thoughts/"}, {"name": "life", "url": "https://johntitorr.org/tag/life/"}]
+        }    ]</script>
         </div>
     </main>
     <footer>
@@ -84,9 +119,104 @@
             <a href="https://discord.gg/ve78A98may" target="_blank" rel="noopener noreferrer"><img src="https://johntitorr.org/images/buttons/discord.png" alt="Discord" width="88" height="31"></a>
             <a href="https://archive.org/" target="_blank" rel="noopener noreferrer"><img src="https://johntitorr.org/images/buttons/internetarchive.gif" alt="internetarchive" width="88" height="31"></a>
             <div class="footer-feed">
-                <a href="https://johntitorr.org/feeds/all.atom.xml">Atom Feed</a>
-            </div>
+<a href="https://johntitorr.org/feeds/all.rss.xml">RSS Feed</a> · <a href="https://johntitorr.org/feeds/all.atom.xml">Atom Feed</a>            </div>
         </div>
     </footer>
+<script>
+(function () {
+    var input = document.getElementById("blog-search");
+    var indexEl = document.getElementById("blog-index");
+    var defaultList = document.getElementById("blog-default-list");
+    var resultsEl = document.getElementById("blog-search-results");
+    if (!input || !indexEl || !defaultList || !resultsEl) return;
+
+    var posts = JSON.parse(indexEl.textContent);
+
+    function renderMatches(query) {
+        var q = query.trim().toLowerCase();
+        if (!q) {
+            defaultList.hidden = false;
+            resultsEl.hidden = true;
+            resultsEl.replaceChildren();
+            return;
+        }
+
+        defaultList.hidden = true;
+        resultsEl.hidden = false;
+
+        var matches = posts.filter(function (post) {
+            var tagText = post.tags.map(function (t) { return t.name; }).join(" ");
+            var haystack = (post.title + " " + post.category + " " + tagText + " " + post.summary).toLowerCase();
+            return haystack.indexOf(q) !== -1;
+        });
+
+        if (!matches.length) {
+            var empty = document.createElement("p");
+            empty.textContent = "No matching posts found.";
+            resultsEl.replaceChildren(empty);
+            return;
+        }
+
+        var nodes = matches.map(function (post) {
+            var article = document.createElement("article");
+            article.className = "post-summary";
+
+            var h2 = document.createElement("h2");
+            var titleLink = document.createElement("a");
+            titleLink.href = post.url;
+            titleLink.textContent = post.title;
+            h2.appendChild(titleLink);
+            article.appendChild(h2);
+
+            var meta = document.createElement("p");
+            meta.className = "post-meta";
+            var time = document.createElement("time");
+            time.dateTime = post.dateIso;
+            time.textContent = post.date;
+            meta.appendChild(time);
+            meta.appendChild(document.createTextNode(" · " + post.readTime + " min read"));
+            if (post.category) {
+                meta.appendChild(document.createTextNode(" · "));
+                var catLink = document.createElement("a");
+                catLink.href = post.categoryUrl;
+                catLink.textContent = post.category;
+                meta.appendChild(catLink);
+            }
+            article.appendChild(meta);
+
+            if (post.summary) {
+                var sum = document.createElement("div");
+                sum.className = "post-summary-text";
+                sum.textContent = post.summary;
+                article.appendChild(sum);
+            }
+
+            if (post.tags.length) {
+                var tagsP = document.createElement("p");
+                tagsP.className = "post-meta";
+                tagsP.appendChild(document.createTextNode("Tags: "));
+                post.tags.forEach(function (t, idx) {
+                    var tl = document.createElement("a");
+                    tl.href = t.url;
+                    tl.textContent = t.name;
+                    tagsP.appendChild(tl);
+                    if (idx < post.tags.length - 1) {
+                        tagsP.appendChild(document.createTextNode(", "));
+                    }
+                });
+                article.appendChild(tagsP);
+            }
+
+            return article;
+        });
+
+        resultsEl.replaceChildren.apply(resultsEl, nodes);
+    }
+
+    input.addEventListener("input", function () {
+        renderMatches(input.value);
+    });
+})();
+</script>
 </body>
 </html>
