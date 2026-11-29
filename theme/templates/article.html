@@ -7,6 +7,7 @@
   "@type": "BlogPosting",
   "headline": {{ article.title|tojson }},
   "datePublished": "{{ article.date.isoformat() }}",
+  {% if article.modified is defined and article.modified %}"dateModified": "{{ article.modified.isoformat() }}",{% endif %}
   "author": { "@type": "Person", "name": "{{ AUTHOR }}" },
   "mainEntityOfPage": "{{ SITEURL }}/{{ article.url }}"
 }
@@ -14,13 +15,17 @@
 {% endblock %}
 
 {% block content %}
+    {% set words = article.content|striptags|wordcount %}
+    {% set read_mins = ((words + 199) // 200) %}
     <h1>{{ article.title }}</h1>
-    <p>
+    <p class="post-meta">
         <time datetime="{{ article.date.isoformat() }}">{{ article.date.strftime('%B %d, %Y') }}</time>
-        {% if article.category %} - <a href="{{ SITEURL }}/{{ article.category.url }}">{{ article.category }}</a>{% endif %}
+        {% if article.modified is defined and article.modified %} · Updated <time datetime="{{ article.modified.isoformat() }}">{{ article.modified.strftime('%B %d, %Y') }}</time>{% endif %}
+        · {{ read_mins if read_mins > 1 else 1 }} min read
+        {% if article.category %} · <a href="{{ SITEURL }}/{{ article.category.url }}">{{ article.category }}</a>{% endif %}
     </p>
     {% if article.tags %}
-    <p>
+    <p class="post-meta">
         Tags:
         {% for tag in article.tags %}<a href="{{ SITEURL }}/{{ tag.url }}">{{ tag }}</a>{% if not loop.last %}, {% endif %}{% endfor %}
     </p>
@@ -28,6 +33,34 @@
     {{ article.content }}
 
     {% if articles is defined %}
+    {% set related = namespace(items=[]) %}
+    {% set current_tags = article.tags|map(attribute='slug')|list if article.tags else [] %}
+    {% for a in articles if a.url != article.url %}
+        {% set shared_tag = namespace(found=false) %}
+        {% if a.tags and current_tags %}
+            {% for t in a.tags if t.slug in current_tags %}
+                {% set shared_tag.found = true %}
+            {% endfor %}
+        {% endif %}
+        {% set same_cat = article.category and a.category and a.category.slug == article.category.slug %}
+        {% if (shared_tag.found or same_cat) and related.items|length < 3 %}
+            {% set related.items = related.items + [a] %}
+        {% endif %}
+    {% endfor %}
+    {% if related.items %}
+    <section class="related-posts" aria-labelledby="related-heading">
+        <h2 id="related-heading">Related posts</h2>
+        <ul>
+            {% for r in related.items %}
+            <li>
+                <a href="{{ SITEURL }}/{{ r.url }}">{{ r.title }}</a> -
+                <time datetime="{{ r.date.isoformat() }}">{{ r.date.strftime('%B %d, %Y') }}</time>
+            </li>
+            {% endfor %}
+        </ul>
+    </section>
+    {% endif %}
+
     {% set nav = namespace(prev=None, next=None) %}
     {% for a in articles %}
         {% if a.url == article.url %}

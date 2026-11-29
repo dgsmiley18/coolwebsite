@@ -4,7 +4,11 @@
     <h1>Categories</h1>
     <ul>
         {% for category, category_articles in categories|sort %}
-        <li><a href="{{ SITEURL }}/{{ category.url }}">{{ category }}</a> ({{ category_articles|count }})</li>
+        <li>
+            <a href="{{ SITEURL }}/{{ category.url }}">{{ category }}</a> ({{ category_articles|count }})
+            {% if CATEGORY_FEED_RSS %} · <a href="{{ SITEURL }}/{{ CATEGORY_FEED_RSS.format(slug=category.slug) }}">RSS</a>{% endif %}
+            {% if CATEGORY_FEED_ATOM %} · <a href="{{ SITEURL }}/{{ CATEGORY_FEED_ATOM.format(slug=category.slug) }}">Atom</a>{% endif %}
+        </li>
         {% endfor %}
     </ul>
     <p><a href="{{ SITEURL }}/blog/">← All posts</a></p>

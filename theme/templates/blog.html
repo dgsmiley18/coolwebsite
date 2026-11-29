@@ -7,28 +7,159 @@
         <a href="{{ SITEURL }}/categories.html">Categories</a> ·
         <a href="{{ SITEURL }}/tags.html">Tags</a> ·
         <a href="{{ SITEURL }}/authors.html">Authors</a>
-        {% if FEED_ALL_ATOM %} · <a href="{{ SITEURL }}/{{ FEED_ALL_ATOM }}">Atom feed</a>{% endif %}
+        {% if FEED_ALL_RSS %} · <a href="{{ SITEURL }}/{{ FEED_ALL_RSS }}">RSS Feed</a>{% endif %}
+        {% if FEED_ALL_ATOM %} · <a href="{{ SITEURL }}/{{ FEED_ALL_ATOM }}">Atom Feed</a>{% endif %}
     </p>
 
-    {% set posts = articles_page.object_list if articles_page is defined else articles %}
-    {% for article in posts %}
-    <article class="post-summary">
-        <h2><a href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a></h2>
-        <p class="post-meta">
-            <time datetime="{{ article.date.isoformat() }}">{{ article.date.strftime('%B %d, %Y') }}</time>
-            {% if article.category %} · <a href="{{ SITEURL }}/{{ article.category.url }}">{{ article.category }}</a>{% endif %}
-        </p>
-        {% if article.summary %}<div class="post-summary-text">{{ article.summary }}</div>{% endif %}
-        {% if article.tags %}
-        <p class="post-meta">
-            Tags:
-            {% for tag in article.tags %}<a href="{{ SITEURL }}/{{ tag.url }}">{{ tag }}</a>{% if not loop.last %}, {% endif %}{% endfor %}
-        </p>
-        {% endif %}
-    </article>
-    {% else %}
-    <p>No posts found.</p>
-    {% endfor %}
+    <div class="blog-filter">
+        <label for="blog-search">Filter posts</label>
+        <input id="blog-search" type="search" placeholder="Search by title, tag, category or summary...">
+    </div>
 
-    {% include "pagination.html" %}
+    <div id="blog-default-list">
+        {% set posts = articles_page.object_list if articles_page is defined else articles %}
+        {% for article in posts %}
+        {% set words = article.content|striptags|wordcount %}
+        {% set read_mins = ((words + 199) // 200) %}
+        <article class="post-summary">
+            <h2><a href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a></h2>
+            <p class="post-meta">
+                <time datetime="{{ article.date.isoformat() }}">{{ article.date.strftime('%B %d, %Y') }}</time>
+                {% if article.modified is defined and article.modified %} · Updated <time datetime="{{ article.modified.isoformat() }}">{{ article.modified.strftime('%B %d, %Y') }}</time>{% endif %}
+                · {{ read_mins if read_mins > 1 else 1 }} min read
+                {% if article.category %} · <a href="{{ SITEURL }}/{{ article.category.url }}">{{ article.category }}</a>{% endif %}
+            </p>
+            {% if article.summary %}<div class="post-summary-text">{{ article.summary }}</div>{% endif %}
+            {% if article.tags %}
+            <p class="post-meta">
+                Tags:
+                {% for tag in article.tags %}<a href="{{ SITEURL }}/{{ tag.url }}">{{ tag }}</a>{% if not loop.last %}, {% endif %}{% endfor %}
+            </p>
+            {% endif %}
+        </article>
+        {% else %}
+        <p>No posts found.</p>
+        {% endfor %}
+
+        {% include "pagination.html" %}
+    </div>
+
+    <div id="blog-search-results" hidden></div>
+
+    <script id="blog-index" type="application/json">[
+        {% for a in articles %}
+        {% set a_words = a.content|striptags|wordcount %}
+        {% set a_mins = ((a_words + 199) // 200) %}
+        {
+            "title": {{ a.title|tojson }},
+            "url": {{ (SITEURL ~ '/' ~ a.url)|tojson }},
+            "date": {{ a.date.strftime('%B %d, %Y')|tojson }},
+            "dateIso": {{ a.date.isoformat()|tojson }},
+            "readTime": {{ (a_mins if a_mins > 1 else 1)|tojson }},
+            "category": {{ (a.category.name if a.category else '')|tojson }},
+            "categoryUrl": {{ ((SITEURL ~ '/' ~ a.category.url) if a.category else '')|tojson }},
+            "summary": {{ (a.summary|striptags if a.summary else '')|tojson }},
+            "tags": [{% if a.tags %}{% for t in a.tags %}{"name": {{ t.name|tojson }}, "url": {{ (SITEURL ~ '/' ~ t.url)|tojson }}}{% if not loop.last %}, {% endif %}{% endfor %}{% endif %}]
+        }{% if not loop.last %},{% endif %}
+        {% endfor %}
+    ]</script>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function () {
+    var input = document.getElementById("blog-search");
+    var indexEl = document.getElementById("blog-index");
+    var defaultList = document.getElementById("blog-default-list");
+    var resultsEl = document.getElementById("blog-search-results");
+    if (!input || !indexEl || !defaultList || !resultsEl) return;
+
+    var posts = JSON.parse(indexEl.textContent);
+
+    function renderMatches(query) {
+        var q = query.trim().toLowerCase();
+        if (!q) {
+            defaultList.hidden = false;
+            resultsEl.hidden = true;
+            resultsEl.replaceChildren();
+            return;
+        }
+
+        defaultList.hidden = true;
+        resultsEl.hidden = false;
+
+        var matches = posts.filter(function (post) {
+            var tagText = post.tags.map(function (t) { return t.name; }).join(" ");
+            var haystack = (post.title + " " + post.category + " " + tagText + " " + post.summary).toLowerCase();
+            return haystack.indexOf(q) !== -1;
+        });
+
+        if (!matches.length) {
+            var empty = document.createElement("p");
+            empty.textContent = "No matching posts found.";
+            resultsEl.replaceChildren(empty);
+            return;
+        }
+
+        var nodes = matches.map(function (post) {
+            var article = document.createElement("article");
+            article.className = "post-summary";
+
+            var h2 = document.createElement("h2");
+            var titleLink = document.createElement("a");
+            titleLink.href = post.url;
+            titleLink.textContent = post.title;
+            h2.appendChild(titleLink);
+            article.appendChild(h2);
+
+            var meta = document.createElement("p");
+            meta.className = "post-meta";
+            var time = document.createElement("time");
+            time.dateTime = post.dateIso;
+            time.textContent = post.date;
+            meta.appendChild(time);
+            meta.appendChild(document.createTextNode(" · " + post.readTime + " min read"));
+            if (post.category) {
+                meta.appendChild(document.createTextNode(" · "));
+                var catLink = document.createElement("a");
+                catLink.href = post.categoryUrl;
+                catLink.textContent = post.category;
+                meta.appendChild(catLink);
+            }
+            article.appendChild(meta);
+
+            if (post.summary) {
+                var sum = document.createElement("div");
+                sum.className = "post-summary-text";
+                sum.textContent = post.summary;
+                article.appendChild(sum);
+            }
+
+            if (post.tags.length) {
+                var tagsP = document.createElement("p");
+                tagsP.className = "post-meta";
+                tagsP.appendChild(document.createTextNode("Tags: "));
+                post.tags.forEach(function (t, idx) {
+                    var tl = document.createElement("a");
+                    tl.href = t.url;
+                    tl.textContent = t.name;
+                    tagsP.appendChild(tl);
+                    if (idx < post.tags.length - 1) {
+                        tagsP.appendChild(document.createTextNode(", "));
+                    }
+                });
+                article.appendChild(tagsP);
+            }
+
+            return article;
+        });
+
+        resultsEl.replaceChildren.apply(resultsEl, nodes);
+    }
+
+    input.addEventListener("input", function () {
+        renderMatches(input.value);
+    });
+})();
+</script>
 {% endblock %}

@@ -36,8 +36,7 @@ pelican -s publishconf.py -o output
 Production enables:
 
 - absolute canonical, feed and sitemap URLs (`RELATIVE_URLS = False`)
-- Atom feeds under `feeds/`
-- privacy-friendly Plausible analytics (`PLAUSIBLE_DOMAIN`), disabled in local builds
+- RSS and Atom feeds under `feeds/`
 
 ## Quality checks
 

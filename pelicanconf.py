@@ -29,9 +29,11 @@ SITEMAP_SAVE_AS = 'sitemap.xml'
 
 DIRECT_TEMPLATES = ['index', 'blog', 'tags', 'categories', 'authors', 'archives', 'sitemap']
 
-# Feed generation is usually not desired when developing
+# Feed generation requires SITEURL (configured in publishconf.py).
 FEED_ALL_ATOM = None
+FEED_ALL_RSS = None
 CATEGORY_FEED_ATOM = None
+CATEGORY_FEED_RSS = None
 TRANSLATION_FEED_ATOM = None
 AUTHOR_FEED_ATOM = None
 AUTHOR_FEED_RSS = None
@@ -49,6 +51,7 @@ IGNORE_FILES = [
     '**/.*',
     '2500110-4k-amazing-wallpaper-hd.jpg',
     '2500110-4k-amazing-wallpaper-hd.webp',
+    '2500110-4k-amazing-wallpaper-hd-480.webp',
     '404.jpg',
     'girl_knife.jpg',
     'archivism-catbox.jpg',

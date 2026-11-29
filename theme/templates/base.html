@@ -98,8 +98,17 @@
     <link rel="icon" type="image/png" sizes="16x16" href="{{ SITEURL }}/images/favicon/favicon-16x16.png">
     <link rel="manifest" href="{{ SITEURL }}/images/favicon/site.webmanifest">
     <meta name="theme-color" content="#270000">
+    {% if FEED_ALL_RSS %}
+    <link rel="alternate" type="application/rss+xml" title="{{ SITENAME }} RSS Feed" href="{{ SITEURL }}/{{ FEED_ALL_RSS }}">
+    {% endif %}
     {% if FEED_ALL_ATOM %}
     <link rel="alternate" type="application/atom+xml" title="{{ SITENAME }} Atom Feed" href="{{ SITEURL }}/{{ FEED_ALL_ATOM }}">
+    {% endif %}
+    {% if category is defined and CATEGORY_FEED_RSS %}
+    <link rel="alternate" type="application/rss+xml" title="{{ SITENAME }} - {{ category }} RSS Feed" href="{{ SITEURL }}/{{ CATEGORY_FEED_RSS.format(slug=category.slug) }}">
+    {% endif %}
+    {% if category is defined and CATEGORY_FEED_ATOM %}
+    <link rel="alternate" type="application/atom+xml" title="{{ SITENAME }} - {{ category }} Atom Feed" href="{{ SITEURL }}/{{ CATEGORY_FEED_ATOM.format(slug=category.slug) }}">
     {% endif %}
     {% block head %}{% endblock %}
 </head>
@@ -133,12 +142,15 @@
             <a href="https://www.gnu.org/licenses/agpl-3.0.en.html" target="_blank" rel="noopener noreferrer"><img src="{{ SITEURL }}/images/buttons/agplv3.gif" alt="AGPL" width="88" height="31"></a>
             <a href="https://discord.gg/ve78A98may" target="_blank" rel="noopener noreferrer"><img src="{{ SITEURL }}/images/buttons/discord.png" alt="Discord" width="88" height="31"></a>
             <a href="https://archive.org/" target="_blank" rel="noopener noreferrer"><img src="{{ SITEURL }}/images/buttons/internetarchive.gif" alt="internetarchive" width="88" height="31"></a>
-            {% if FEED_ALL_ATOM %}
+            {% if FEED_ALL_RSS or FEED_ALL_ATOM %}
             <div class="footer-feed">
-                <a href="{{ SITEURL }}/{{ FEED_ALL_ATOM }}">Atom Feed</a>
+                {% if FEED_ALL_RSS %}<a href="{{ SITEURL }}/{{ FEED_ALL_RSS }}">RSS Feed</a>{% endif %}
+                {% if FEED_ALL_RSS and FEED_ALL_ATOM %} · {% endif %}
+                {% if FEED_ALL_ATOM %}<a href="{{ SITEURL }}/{{ FEED_ALL_ATOM }}">Atom Feed</a>{% endif %}
             </div>
             {% endif %}
         </div>
     </footer>
+    {% block scripts %}{% endblock %}
 </body>
 </html>

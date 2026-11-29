@@ -45,9 +45,17 @@ jobs:
           from urllib.parse import urlparse
 
           out = Path("output")
-          for name in ["sitemap.xml", "feeds/all.atom.xml"]:
-              ET.parse(out / name)
-              print(f"{name}: valid XML")
+          required_xml = [Path("sitemap.xml"), Path("feeds/all.atom.xml"), Path("feeds/all.rss.xml")]
+          feed_files = sorted(out.glob("feeds/*.xml"))
+          seen = set()
+          for path in [*[out / p for p in required_xml], *feed_files]:
+              if path in seen:
+                  continue
+              seen.add(path)
+              if not path.exists():
+                  raise SystemExit(f"Missing XML output: {path}")
+              ET.parse(path)
+              print(f"{path.relative_to(out)}: valid XML")
 
           ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
           locs = ET.parse(out / "sitemap.xml").getroot().findall(".//s:loc", ns)

@@ -2,6 +2,13 @@
 
 {% block content %}
     <h1>Posts in “{{ category }}”</h1>
+    {% if CATEGORY_FEED_RSS or CATEGORY_FEED_ATOM %}
+    <p class="post-meta">
+        {% if CATEGORY_FEED_RSS %}<a href="{{ SITEURL }}/{{ CATEGORY_FEED_RSS.format(slug=category.slug) }}">Category RSS feed</a>{% endif %}
+        {% if CATEGORY_FEED_RSS and CATEGORY_FEED_ATOM %} · {% endif %}
+        {% if CATEGORY_FEED_ATOM %}<a href="{{ SITEURL }}/{{ CATEGORY_FEED_ATOM.format(slug=category.slug) }}">Category Atom feed</a>{% endif %}
+    </p>
+    {% endif %}
     {% include "article_list.html" %}
     {% include "pagination.html" %}
     <p><a href="{{ SITEURL }}/blog/">← All posts</a></p>
