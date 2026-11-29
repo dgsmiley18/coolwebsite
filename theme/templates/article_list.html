@@ -1,5 +1,6 @@
+{% set posts = articles_page.object_list if articles_page is defined else articles %}
 <ul>
-    {% for article in articles %}
+    {% for article in posts %}
     <li>
         <a href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a> -
         <time datetime="{{ article.date.isoformat() }}">{{ article.date.strftime('%B %d, %Y') }}</time>

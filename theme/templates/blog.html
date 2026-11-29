@@ -7,14 +7,28 @@
         <a href="{{ SITEURL }}/categories.html">Categories</a> ·
         <a href="{{ SITEURL }}/tags.html">Tags</a> ·
         <a href="{{ SITEURL }}/authors.html">Authors</a>
+        {% if FEED_ALL_ATOM %} · <a href="{{ SITEURL }}/{{ FEED_ALL_ATOM }}">Atom feed</a>{% endif %}
     </p>
-    <ul>
-        {% for article in articles %}
-        <li>
-            <a href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a> -
+
+    {% set posts = articles_page.object_list if articles_page is defined else articles %}
+    {% for article in posts %}
+    <article class="post-summary">
+        <h2><a href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a></h2>
+        <p class="post-meta">
             <time datetime="{{ article.date.isoformat() }}">{{ article.date.strftime('%B %d, %Y') }}</time>
-            {% if article.category %}({{ article.category }}){% endif %}
-        </li>
-        {% endfor %}
-    </ul>
+            {% if article.category %} · <a href="{{ SITEURL }}/{{ article.category.url }}">{{ article.category }}</a>{% endif %}
+        </p>
+        {% if article.summary %}<div class="post-summary-text">{{ article.summary }}</div>{% endif %}
+        {% if article.tags %}
+        <p class="post-meta">
+            Tags:
+            {% for tag in article.tags %}<a href="{{ SITEURL }}/{{ tag.url }}">{{ tag }}</a>{% if not loop.last %}, {% endif %}{% endfor %}
+        </p>
+        {% endif %}
+    </article>
+    {% else %}
+    <p>No posts found.</p>
+    {% endfor %}
+
+    {% include "pagination.html" %}
 {% endblock %}

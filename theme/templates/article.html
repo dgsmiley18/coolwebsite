@@ -26,4 +26,20 @@
     </p>
     {% endif %}
     {{ article.content }}
+
+    {% if articles is defined %}
+    {% set nav = namespace(prev=None, next=None) %}
+    {% for a in articles %}
+        {% if a.url == article.url %}
+            {% if not loop.first %}{% set nav.prev = articles[loop.index0 - 1] %}{% endif %}
+            {% if not loop.last %}{% set nav.next = articles[loop.index0 + 1] %}{% endif %}
+        {% endif %}
+    {% endfor %}
+    {% if nav.prev or nav.next %}
+    <nav class="post-nav" aria-label="Post navigation">
+        {% if nav.prev %}<a href="{{ SITEURL }}/{{ nav.prev.url }}">← Newer: {{ nav.prev.title }}</a>{% endif %}
+        {% if nav.next %}<a href="{{ SITEURL }}/{{ nav.next.url }}">Older: {{ nav.next.title }} →</a>{% endif %}
+    </nav>
+    {% endif %}
+    {% endif %}
 {% endblock %}

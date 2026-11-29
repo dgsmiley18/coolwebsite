@@ -8,6 +8,7 @@
     {% set seo_description = DEFAULT_DESCRIPTION %}
     {% set canonical_url = SITEURL ~ '/' %}
     {% set og_type = 'website' %}
+    {% set og_image = SITEURL ~ DEFAULT_OG_IMAGE %}
     {% if article is defined %}
         {% set seo_title = article.title ~ ' - ' ~ SITENAME %}
         {% set canonical_url = SITEURL ~ '/' ~ article.url %}
@@ -22,14 +23,35 @@
         {% set seo_title = 'Tag: ' ~ tag ~ ' - ' ~ SITENAME %}
         {% set canonical_url = SITEURL ~ '/' ~ tag.url %}
         {% set seo_description = 'Posts tagged ' ~ tag ~ ' on ' ~ SITENAME ~ '.' %}
+        {% if articles_page is defined and articles_page.number > 1 %}
+            {% set seo_title = 'Tag: ' ~ tag ~ ' - Page ' ~ articles_page.number ~ ' - ' ~ SITENAME %}
+            {% set canonical_url = SITEURL ~ '/' ~ articles_page.url %}
+        {% endif %}
     {% elif category is defined %}
         {% set seo_title = 'Category: ' ~ category ~ ' - ' ~ SITENAME %}
         {% set canonical_url = SITEURL ~ '/' ~ category.url %}
         {% set seo_description = 'Posts in the ' ~ category ~ ' category on ' ~ SITENAME ~ '.' %}
+        {% if articles_page is defined and articles_page.number > 1 %}
+            {% set seo_title = 'Category: ' ~ category ~ ' - Page ' ~ articles_page.number ~ ' - ' ~ SITENAME %}
+            {% set canonical_url = SITEURL ~ '/' ~ articles_page.url %}
+        {% endif %}
     {% elif author is defined %}
         {% set seo_title = 'Author: ' ~ author ~ ' - ' ~ SITENAME %}
         {% set canonical_url = SITEURL ~ '/' ~ author.url %}
         {% set seo_description = 'Posts by ' ~ author ~ ' on ' ~ SITENAME ~ '.' %}
+        {% if articles_page is defined and articles_page.number > 1 %}
+            {% set seo_title = 'Author: ' ~ author ~ ' - Page ' ~ articles_page.number ~ ' - ' ~ SITENAME %}
+            {% set canonical_url = SITEURL ~ '/' ~ articles_page.url %}
+        {% endif %}
+    {% elif output_file is defined and output_file.startswith('blog/') %}
+        {% set seo_title = 'Posts - ' ~ SITENAME %}
+        {% set seo_description = 'All posts from ' ~ SITENAME ~ '.' %}
+        {% if articles_page is defined %}
+            {% set canonical_url = SITEURL ~ '/' ~ articles_page.url %}
+            {% if articles_page.number > 1 %}
+                {% set seo_title = 'Posts - Page ' ~ articles_page.number ~ ' - ' ~ SITENAME %}
+            {% endif %}
+        {% endif %}
     {% elif output_file is defined and output_file == 'archives.html' %}
         {% set seo_title = 'Archives - ' ~ SITENAME %}
         {% set canonical_url = SITEURL ~ '/' ~ output_file %}
@@ -48,6 +70,12 @@
         {% set seo_description = 'Authors published on ' ~ SITENAME ~ '.' %}
     {% endif %}
 
+    {% if article is defined and article.image %}
+        {% set og_image = article.image if article.image.startswith('http') else SITEURL ~ ('/' ~ article.image if not article.image.startswith('/') else article.image) %}
+    {% elif page is defined and page.image %}
+        {% set og_image = page.image if page.image.startswith('http') else SITEURL ~ ('/' ~ page.image if not page.image.startswith('/') else page.image) %}
+    {% endif %}
+
     <title>{{ seo_title }}</title>
     <meta name="description" content="{{ seo_description }}">
     <link rel="canonical" href="{{ canonical_url }}">
@@ -56,10 +84,13 @@
     <meta property="og:title" content="{{ seo_title }}">
     <meta property="og:description" content="{{ seo_description }}">
     <meta property="og:url" content="{{ canonical_url }}">
+    <meta property="og:image" content="{{ og_image }}">
+    <meta property="og:image:alt" content="{{ seo_title }}">
     {% if article is defined %}
     <meta property="article:published_time" content="{{ article.date.isoformat() }}">
     {% endif %}
-    <meta name="twitter:card" content="summary">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="{{ og_image }}">
 
     <link href="{{ SITEURL }}/assets/style.css" rel="stylesheet">
     <link rel="apple-touch-icon" sizes="180x180" href="{{ SITEURL }}/images/favicon/apple-touch-icon.png">
@@ -70,6 +101,9 @@
     {% if FEED_ALL_ATOM %}
     <link rel="alternate" type="application/atom+xml" title="{{ SITENAME }} Atom Feed" href="{{ SITEURL }}/{{ FEED_ALL_ATOM }}">
     {% endif %}
+    {% if PLAUSIBLE_DOMAIN %}
+    <script defer data-domain="{{ PLAUSIBLE_DOMAIN }}" src="https://plausible.io/js/script.js"></script>
+    {% endif %}
     {% block head %}{% endblock %}
 </head>
 <body>
@@ -77,12 +111,12 @@
     <header>
         <div id="bannerimage"></div>
     </header>
-    <nav id="crt">
+    <nav id="crt" aria-label="Main navigation">
         <div id="sidebar">
-            <a href="{{ SITEURL }}/"{% if page is not defined and article is not defined %} aria-current="page"{% endif %}>Main</a>
+            <a href="{{ SITEURL }}/"{% if output_file is defined and output_file == 'index.html' %} aria-current="page"{% endif %}>Main</a>
             <a href="{{ SITEURL }}/about/"{% if page is defined and page.slug == 'about' %} aria-current="page"{% endif %}>About</a>
             <a href="{{ SITEURL }}/museum/"{% if page is defined and page.slug == 'museum' %} aria-current="page"{% endif %}>Museum</a>
-            <a href="{{ SITEURL }}/blog/"{% if (page is defined and page.slug == 'blog') or article is defined or tag is defined or category is defined or author is defined or (output_file is defined and output_file in ['archives.html', 'tags.html', 'categories.html', 'authors.html']) %} aria-current="page"{% endif %}>Blog</a>
+            <a href="{{ SITEURL }}/blog/"{% if article is defined or tag is defined or category is defined or author is defined or (output_file is defined and (output_file.startswith('blog/') or output_file in ['archives.html', 'tags.html', 'categories.html', 'authors.html'])) %} aria-current="page"{% endif %}>Blog</a>
         </div>
     </nav>
     <main>

@@ -3,8 +3,8 @@
 {% block content %}
     <h1>Johnblog</h1>
 
-    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
-      <div style="flex: 1; font-size: 1.1rem; text-align: left;">
+    <div class="home-intro">
+      <div class="home-text">
 
         <p>Hello, my name is John and welcome to my blog!</p>
 
@@ -12,18 +12,18 @@
         <a href="{{ SITEURL }}/donate/"><img src="{{ SITEURL }}/images/btc_icon.webp" alt="Bitcoin" width="50" height="50"></a>
         <a href="{{ SITEURL }}/donate/"><img src="{{ SITEURL }}/images/monero_icon.webp" alt="Monero" width="50" height="50"></a>
       </div>
-      <div style="flex: 1; display: inline-block; text-align: right;">
+      <div class="home-photo">
           <p>Photo of the month</p>
-          <img src="{{ SITEURL }}/images/girl_knife.webp" alt="A person holding a knife" width="400" height="792" loading="lazy" style="max-width: 40%; height: auto;">
+          <img src="{{ SITEURL }}/images/girl_knife.webp" alt="A person holding a knife" width="400" height="792" loading="lazy">
       </div>
     </div>
 
-    <div style="text-align: left;">
-      <h2 style="margin: 0;">Last posts</h2>
+    <div class="last-posts-heading">
+      <h2>Last posts</h2>
     </div>
     <hr>
 
-    <ul>
+    <ul class="last-posts">
       {% for article in articles[:3] %}
         <li>
           <time datetime="{{ article.date.isoformat() }}">{{ article.date.strftime('%B %d, %Y') }}</time> - <a href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a>

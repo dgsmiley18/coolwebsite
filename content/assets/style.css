@@ -31,11 +31,49 @@ body {
     height: 10%;
     padding-top: 10%; /* Mantém a proporção 4:3 */
     /* background-image: url(../images/1648215850338.webp); */
-    background-image: url("../images/2500110-4k-amazing-wallpaper-hd.webp");
+    background-image: url("../images/2500110-4k-amazing-wallpaper-hd-960.webp");
+    background-image: image-set(
+        url("../images/2500110-4k-amazing-wallpaper-hd-480.webp") 1x,
+        url("../images/2500110-4k-amazing-wallpaper-hd-960.webp") 2x
+    );
     background-position: center;
     background-size: cover; /* Preenche o espaço */
     max-height: 200px;
     margin: auto;
+}
+
+/* Home */
+.home-intro {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.home-text {
+    flex: 1;
+    font-size: 1.1rem;
+    text-align: left;
+}
+
+.home-photo {
+    flex: 1;
+    display: inline-block;
+    text-align: right;
+}
+
+.home-photo img {
+    max-width: 40%;
+    height: auto;
+}
+
+.last-posts-heading {
+    text-align: left;
+}
+
+.last-posts-heading h2 {
+    margin: 0;
 }
 
 /* Conteiner */
@@ -125,6 +163,47 @@ main {
     margin-bottom: 0.35rem;
 }
 
+.post-summary {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #490202;
+}
+
+.post-summary h2 {
+    margin-bottom: 0.25rem;
+}
+
+.post-summary-text {
+    margin: 0.5rem 0;
+}
+
+.post-meta {
+    font-size: 0.95rem;
+}
+
+.pagination {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.post-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid #490202;
+}
+
+.text-center {
+    text-align: center;
+}
+
 #library-content pre {
     overflow: auto;
     padding: 12px;
@@ -184,6 +263,12 @@ main {
     #bannerimage {
         width: 100%;
         padding-top: 30%;
+    }
+    .home-photo {
+        text-align: center;
+    }
+    .home-photo img {
+        max-width: 100%;
     }
     footer {
         width: 100%;

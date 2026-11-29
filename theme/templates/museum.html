@@ -2,13 +2,45 @@
 
 {% block content %}
     <div id="boxgallery">
-        <img class="gallery" src="{{ SITEURL }}/images/content/vladimir-motsar-1.webp" alt="Vladimir Motsar artwork 1" width="1200" height="1381" loading="lazy">
-        <img class="gallery" src="{{ SITEURL }}/images/content/Fq_u92PaEAAETCZ.webp" alt="Vladimir Motsar artwork 2" width="1200" height="1681" loading="lazy">
-        <img class="gallery" src="{{ SITEURL }}/images/content/wallpaper.webp" alt="Wallpaper artwork" width="1200" height="675" loading="lazy">
-        <img class="gallery" src="{{ SITEURL }}/images/content/vladimir-motsar-2.webp" alt="Vladimir Motsar artwork 3" width="1011" height="1127" loading="lazy">
-        <img class="gallery" src="{{ SITEURL }}/images/content/vladimir-motsar-dsdasdas.webp" alt="Vladimir Motsar artwork 4" width="1200" height="1212" loading="lazy">
-        <img class="gallery" src="{{ SITEURL }}/images/content/vladimir-motsar-untitledssx-1dsd.webp" alt="Vladimir Motsar artwork 5" width="1200" height="1022" loading="lazy">
-        <img class="gallery" src="{{ SITEURL }}/images/content/vladimir-motsar-vladimir-motsar-1.webp" alt="Vladimir Motsar artwork 6" width="1200" height="1147" loading="lazy">
-        <img class="gallery" src="{{ SITEURL }}/images/content/vladimir-motsar-y888.webp" alt="Vladimir Motsar artwork 7" width="1200" height="507" loading="lazy">
+        <img class="gallery"
+             src="{{ SITEURL }}/images/content/vladimir-motsar-1.webp"
+             srcset="{{ SITEURL }}/images/content/vladimir-motsar-1-600.webp 600w, {{ SITEURL }}/images/content/vladimir-motsar-1.webp 1200w"
+             sizes="(max-width: 600px) calc(100vw - 50px), 500px"
+             alt="Vladimir Motsar artwork 1" width="1200" height="1381" loading="lazy" decoding="async">
+        <img class="gallery"
+             src="{{ SITEURL }}/images/content/Fq_u92PaEAAETCZ.webp"
+             srcset="{{ SITEURL }}/images/content/Fq_u92PaEAAETCZ-600.webp 600w, {{ SITEURL }}/images/content/Fq_u92PaEAAETCZ.webp 1200w"
+             sizes="(max-width: 600px) calc(100vw - 50px), 500px"
+             alt="Vladimir Motsar artwork 2" width="1200" height="1681" loading="lazy" decoding="async">
+        <img class="gallery"
+             src="{{ SITEURL }}/images/content/wallpaper.webp"
+             srcset="{{ SITEURL }}/images/content/wallpaper-600.webp 600w, {{ SITEURL }}/images/content/wallpaper.webp 1200w"
+             sizes="(max-width: 600px) calc(100vw - 50px), 500px"
+             alt="Wallpaper artwork" width="1200" height="675" loading="lazy" decoding="async">
+        <img class="gallery"
+             src="{{ SITEURL }}/images/content/vladimir-motsar-2.webp"
+             srcset="{{ SITEURL }}/images/content/vladimir-motsar-2-600.webp 600w, {{ SITEURL }}/images/content/vladimir-motsar-2.webp 1011w"
+             sizes="(max-width: 600px) calc(100vw - 50px), 500px"
+             alt="Vladimir Motsar artwork 3" width="1011" height="1127" loading="lazy" decoding="async">
+        <img class="gallery"
+             src="{{ SITEURL }}/images/content/vladimir-motsar-dsdasdas.webp"
+             srcset="{{ SITEURL }}/images/content/vladimir-motsar-dsdasdas-600.webp 600w, {{ SITEURL }}/images/content/vladimir-motsar-dsdasdas.webp 1200w"
+             sizes="(max-width: 600px) calc(100vw - 50px), 500px"
+             alt="Vladimir Motsar artwork 4" width="1200" height="1212" loading="lazy" decoding="async">
+        <img class="gallery"
+             src="{{ SITEURL }}/images/content/vladimir-motsar-untitledssx-1dsd.webp"
+             srcset="{{ SITEURL }}/images/content/vladimir-motsar-untitledssx-1dsd-600.webp 600w, {{ SITEURL }}/images/content/vladimir-motsar-untitledssx-1dsd.webp 1200w"
+             sizes="(max-width: 600px) calc(100vw - 50px), 500px"
+             alt="Vladimir Motsar artwork 5" width="1200" height="1022" loading="lazy" decoding="async">
+        <img class="gallery"
+             src="{{ SITEURL }}/images/content/vladimir-motsar-vladimir-motsar-1.webp"
+             srcset="{{ SITEURL }}/images/content/vladimir-motsar-vladimir-motsar-1-600.webp 600w, {{ SITEURL }}/images/content/vladimir-motsar-vladimir-motsar-1.webp 1200w"
+             sizes="(max-width: 600px) calc(100vw - 50px), 500px"
+             alt="Vladimir Motsar artwork 6" width="1200" height="1147" loading="lazy" decoding="async">
+        <img class="gallery"
+             src="{{ SITEURL }}/images/content/vladimir-motsar-y888.webp"
+             srcset="{{ SITEURL }}/images/content/vladimir-motsar-y888-600.webp 600w, {{ SITEURL }}/images/content/vladimir-motsar-y888.webp 1200w"
+             sizes="(max-width: 600px) calc(100vw - 50px), 500px"
+             alt="Vladimir Motsar artwork 7" width="1200" height="507" loading="lazy" decoding="async">
     </div>
 {% endblock %}

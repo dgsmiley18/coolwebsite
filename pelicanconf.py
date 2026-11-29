@@ -2,6 +2,8 @@ AUTHOR = 'John'
 SITENAME = 'Johnblog'
 SITEURL = ''
 DEFAULT_DESCRIPTION = 'A personal blog by John about tech, games and life.'
+DEFAULT_OG_IMAGE = '/images/og-default.jpg'
+PLAUSIBLE_DOMAIN = None
 
 PATH = 'content'
 TIMEZONE = 'America/Sao_Paulo'
@@ -21,6 +23,12 @@ CATEGORY_SAVE_AS = 'category/{slug}/index.html'
 AUTHOR_URL = 'author/{slug}/'
 AUTHOR_SAVE_AS = 'author/{slug}/index.html'
 INDEX_SAVE_AS = 'index.html'
+BLOG_URL = 'blog/'
+BLOG_SAVE_AS = 'blog/index.html'
+SITEMAP_URL = 'sitemap.xml'
+SITEMAP_SAVE_AS = 'sitemap.xml'
+
+DIRECT_TEMPLATES = ['index', 'blog', 'tags', 'categories', 'authors', 'archives', 'sitemap']
 
 # Feed generation is usually not desired when developing
 FEED_ALL_ATOM = None
@@ -29,7 +37,7 @@ TRANSLATION_FEED_ATOM = None
 AUTHOR_FEED_ATOM = None
 AUTHOR_FEED_RSS = None
 
-STATIC_PATHS = ['images', 'assets', 'fonts', 'sitemap.xml', 'robots.txt']
+STATIC_PATHS = ['images', 'assets', 'fonts', 'robots.txt']
 STATIC_EXCLUDES = [
     # Only Verdana is used by the theme.
     'fonts/apple',
@@ -41,6 +49,7 @@ STATIC_EXCLUDES = [
 IGNORE_FILES = [
     '**/.*',
     '2500110-4k-amazing-wallpaper-hd.jpg',
+    '2500110-4k-amazing-wallpaper-hd.webp',
     '404.jpg',
     'girl_knife.jpg',
     'archivism-catbox.jpg',
@@ -66,6 +75,16 @@ IGNORE_FILES = [
 ]
 
 DEFAULT_PAGINATION = 10
+PAGINATED_TEMPLATES = {
+    'blog': None,
+    'tag': None,
+    'category': None,
+    'author': None,
+}
+PAGINATION_PATTERNS = [
+    (1, '{base_name}/', '{base_name}/index.html'),
+    (2, '{base_name}/page/{number}/', '{base_name}/page/{number}/index.html'),
+]
 DELETE_OUTPUT_DIRECTORY = True
 
 # Use document-relative URLs only when developing locally.

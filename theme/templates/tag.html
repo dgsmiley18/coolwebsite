@@ -3,5 +3,6 @@
 {% block content %}
     <h1>Posts tagged “{{ tag }}”</h1>
     {% include "article_list.html" %}
+    {% include "pagination.html" %}
     <p><a href="{{ SITEURL }}/blog/">← All posts</a></p>
 {% endblock %}

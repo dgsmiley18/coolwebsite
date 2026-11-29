@@ -3,6 +3,7 @@ Date: 2024-12-08 20:02:34
 Category: tech
 Slug: archivism-is-the-future
 Summary: A short guide to archiving videos, images and web pages before they disappear.
+Image: /images/content/archivism-og.jpg
 Tags: archiving, youtube, tools
 
 Do you remember about that article or video that is gone from internet, and you can't find it even if you try? Exactly. Unfortunately niche things usually are not archived on archive.org, but there is a way to fix it, be the change you want to see and start to archive stuff!
@@ -26,7 +27,7 @@ there are others cool commands for yt-dlp, I recommend reading the documentation
 ## Images/Arts
 if you're going to download single images you can use ``wget IMAGE_URL``
 try downloading this image:
-<img src="/images/content/archivism-catbox.webp" alt="Drawing of a character" width="250" height="250" loading="lazy"/>
+<img src="/images/content/archivism-catbox.webp" alt="Drawing of a character" width="250" height="250" loading="lazy">
 
 but if you want to download a lot of images from websites like twitter, Pixiv, or Danbooru you can use [gallery-dl](https://github.com/mikf/gallery-dl)
 ```bash

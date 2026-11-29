@@ -1,0 +1,78 @@
+name: Quality checks
+
+on:
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Build site (production settings)
+        run: pelican --fatal=warnings -o output -s publishconf.py
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Validate HTML
+        run: npx --yes html-validate@11.23.0 "output/**/*.html"
+
+      - name: Validate XML output
+        run: |
+          python - <<'PY'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          from urllib.parse import urlparse
+
+          out = Path("output")
+          for name in ["sitemap.xml", "feeds/all.atom.xml"]:
+              ET.parse(out / name)
+              print(f"{name}: valid XML")
+
+          ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+          locs = ET.parse(out / "sitemap.xml").getroot().findall(".//s:loc", ns)
+          missing = []
+          for loc in locs:
+              path = urlparse(loc.text).path.lstrip("/")
+              target = out / path
+              if path.endswith("/") or not target.suffix:
+                  target = target / "index.html"
+              if not target.exists():
+                  missing.append(loc.text)
+          if missing:
+              raise SystemExit("Missing sitemap targets:\n" + "\n".join(missing))
+          print(f"sitemap.xml: {len(locs)} URLs OK")
+          PY
+
+      # The production build uses absolute URLs, which an offline link checker
+      # cannot resolve. Build again with SITEURL empty so every internal link
+      # is root-relative and can be checked against the output directory.
+      - name: Build site (relative URLs)
+        run: pelican --fatal=warnings -o output-relative -s pelicanconf.py
+
+      - name: Check local links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --offline --no-progress --root-dir "${{ github.workspace }}/output-relative" "output-relative/**/*.html"
+          fail: true
+          failIfEmpty: true
